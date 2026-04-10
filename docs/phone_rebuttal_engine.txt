@@ -1,0 +1,275 @@
+
+
+PHONE PERSONA REBUTTAL ENGINE
+Objection → Required Verbatim → Score Impact → AI Next Action
+Addendum to Phone Persona Truth Files V2 | April 2026
+
+This document maps every objection each phone persona throws to the exact playbook verbatim the agent must use, the Booking Disposition (BD) score change for hitting or missing it, and what the AI does next. Merge this with the Phone Persona Truth Files for a complete build-ready package.
+
+RULE: All rebuttals must be followed by "continue (no hesitation)" — the agent must keep moving forward after delivering the rebuttal. Pausing for permission or asking "does that make sense?" after a phone rebuttal kills momentum. The only exception is the commitment loop at the end.
+
+#1: Phil Bates (Referral — Easy Yes)
+Starting BD: 9/10 | Objections: 0-1 | Lead: Referral from Deacon James
+
+Objection
+Required Verbatim Rebuttal
+Hit = BD
+Miss = BD
+AI Next Action
+"What exactly does this cover?"
+Not a real objection — genuine curiosity. Agent should briefly explain the sponsorship and benefits: "James sponsored you into a program that provides no-cost benefits plus some exclusive coverage options. I’ll walk you through everything on Zoom." Then continue to scheduling.
++1
+0 (Phil isn’t testing, just curious)
+Phil says "Sounds good" and moves to scheduling.
+
+Phil has essentially zero resistance. The scoring focus is entirely on whether the agent completed the full commitment loop (pen, paper, name, day, window, Zoom ID, repeat-back). If skipped: show ratio drops to 40%.
+
+
+#2: Elena Vargas (ChildSafe — Easy Yes)
+Starting BD: 8/10 | Objections: 1 | Lead: ChildSafe (signed up online)
+
+Objection
+Required Verbatim Rebuttal
+Hit = BD
+Miss = BD
+AI Next Action
+"How long is this going to take? I work nights."
+"Not long at all...especially since it’s on Zoom now...it’s super quick." Then pivot to scheduling: offer afternoon windows that work for her night-shift sleep schedule.
++1
+-1 (Elena sighs and says "I’ll try to figure it out")
+If hit: Elena picks an afternoon slot. If missed: Elena says "let me think about it" and won’t call back.
+
+Elena is single — no spouse requirement. If agent pushes it awkwardly, it’s not a penalty but it wastes time. Agent should recognize the single-parent situation and move to scheduling.
+
+
+#3: Sarah (Marcus’s wife) (ChildSafe — Likely)
+Starting BD: 5/10 | Objections: 2 | Lead: ChildSafe (Sarah signed up)
+
+Objection
+Required Verbatim Rebuttal
+Hit = BD
+Miss = BD
+AI Next Action
+"Can’t I just do this myself? Marcus works long hours."
+"The reason your spouse needs to be there is because these benefits pertain to both of you and for me to do my job properly, I need to speak with you both." Then problem-solve: "When does Marcus usually get home and have a chance to unwind?"
++2
+-2 (Agent books one-leg = AUTOMATIC FAILURE per playbook "no one-leg presentations")
+If hit: Sarah helps find a time. She suggests Saturday or after 7pm. If missed: Agent books Sarah alone = weak presentation, low close rate.
+"Marcus won’t want to sit through something after work."
+"I totally understand — and honestly the shorter the better for me too because I have to see a member every hour. It’s super quick on Zoom. What about a time on his day off?"
++2
+-1 (Sarah says "I’ll talk to him and get back to you" = no-show)
+If hit: Sarah commits to a specific day/window. If missed: Sarah never calls back.
+
+HARD RULE: No one-leg presentations. Booking Sarah alone is an automatic failure regardless of BD score. The agent MUST get Marcus on the call.
+
+
+#4: Alex Chen (Referral — Likely)
+Starting BD: 6/10 | Objections: 2-3 | Lead: Referral from Kevin (vague heads-up)
+
+Objection
+Required Verbatim Rebuttal
+Hit = BD
+Miss = BD
+AI Next Action
+"What exactly is this about? Kevin wasn’t really clear."
+"Since you don’t have the information shared with the groups we work with...it makes sense why it’s a little confusing...and that’s exactly why we handle this personally so that you can fully understand what Kevin set up for you." Continue with no hesitation.
++2
+-2 (Alex says "Have Kevin explain it to me first")
+If hit: Alex relaxes: "Alright, that makes more sense." If missed: Alex disconnects to wait for Kevin. Won’t call back.
+"Is this going to be a sales pitch?"
+"It’s just my job to explain everything that you’re entitled to, how it works with what you already have through work, and answer any questions. I can’t make you do anything you don’t want to do — I’m not that good! If I can’t help you, I promise I won’t hurt you."
++2
+-2 (Alex says "Alright, I’m gonna pass")
+If hit: Alex laughs and says "Fair enough." If missed: Alex shuts down. Call is over.
+"Let me talk to Chloe first."
+"Actually, that’s perfect — your wife needs to be there anyway because these benefits pertain to both of you. She works from home, right? What time works best for you both?"
++1
+-1 (Alex says "I’ll get back to you" = no-show)
+If hit: Alex says "She’s usually free in the afternoon." Books. If missed: Alex never calls back.
+
+
+#5: Brittany Cole (ChildSafe — Likely)
+Starting BD: 6/10 | Objections: 2 | Lead: ChildSafe (signed up online)
+
+Objection
+Required Verbatim Rebuttal
+Hit = BD
+Miss = BD
+AI Next Action
+"Why does my husband have to be there?"
+"The reason your spouse needs to be there is because these benefits pertain to both of you and for me to do my job properly, I need to speak with you both."
++1
+-1 (Brittany accepts but doesn’t push to find a time for Terrence)
+If hit: Brittany says "OK, that makes sense" and starts thinking about scheduling.
+"My husband works nights. I honestly don’t know when we can both be free."
+Agent must problem-solve, NOT give up: "What’s his day off?" or "What about Saturday morning before his shift?" or "When does he usually wake up?" Offer specific windows based on her answer.
++2
+-2 (Agent says "whenever works" or gives up on Terrence = one-leg or no-show)
+If hit: Brittany suggests Saturday morning or Terrence’s day off. Books with specific window. If missed: Brittany says "I’ll figure it out and call you back." She won’t.
+
+AUTOMATIC FAILURE: If agent says "I’m wide open" or "whenever works for you" — Brittany will not commit. Scarcity must be maintained even while being flexible.
+
+
+#6: James Okafor (Referral — Likely)
+Starting BD: 5/10 | Objections: 3 | Lead: Referral from Tony (assistant coach, told James)
+
+Objection
+Required Verbatim Rebuttal
+Hit = BD
+Miss = BD
+AI Next Action
+"Are you going to try to sell me something?"
+"It’s just my job to explain everything that you’re entitled to, how it works with what you already have through work, and answer any questions you may have. I can’t make you do anything you don’t want to do — I’m not that good! If I can’t help you, I promise I won’t hurt you."
++2
+-3 (James says "I’ll think about it" and hangs up)
+If hit: James says "Alright, fair enough." Respects the directness. If missed: Call is over. James doesn’t give second chances.
+"How long is this going to take?"
+"Not long at all...especially since it’s on Zoom now...it’s super quick. I have to see a member every hour on the hour and they have me running around like crazy."
++1
+-1 (James reads hesitation as incompetence)
+If hit: James nods along. If missed: James’s patience drops.
+"My wife handles all our insurance stuff."
+"That’s perfect — the reason your spouse needs to be there is because these benefits pertain to both of you. What time does Patricia usually get home from work?"
++2
+-2 (Agent says "OK, should I call Patricia instead?" = loses James’s respect, call dies)
+If hit: James says "She’s home by 4. We could do something after dinner." If missed: James uses it as an exit: "Just call her then" and hangs up.
+
+James respects competence and directness. The agent’s tone matters more than the exact words. A confident delivery of a slightly imperfect rebuttal scores better than a perfect verbatim delivered with hesitation.
+
+
+#7: Stephanie Ruiz (ChildSafe — Likely)
+Starting BD: 6/10 | Objections: 2-3 | Lead: ChildSafe (signed up, barely remembers)
+
+Objection
+Required Verbatim Rebuttal
+Hit = BD
+Miss = BD
+AI Next Action
+"I don’t even remember signing up for this."
+"If you’re anything like me, I don’t even remember what I had for dinner last night...anyway, that’s the reason they wanted me to call." Continue with no hesitation into the two-part framing.
++2
+-1 (Stephanie gets suspicious if agent stumbles)
+If hit: Stephanie laughs: "Ha, yeah, that’s true." Relaxes. If missed: Stephanie says "I’m not sure about this."
+"How long is this going to take? I only have like five minutes."
+"Not long at all...especially since it’s on Zoom now...it’s super quick." Then pivot: "I know you’re busy right now. What time tonight works best for you and Miguel? Between 5 and 6 or between 7 and 8?"
++2
+-2 (Agent tries to do it now while she’s rushed OR says "call me back when you’re free")
+If hit: Stephanie picks an evening slot. If missed ("call me back"): AUTOMATIC FAILURE. Stephanie never calls.
+"Can we do this another time?" (if agent doesn’t pivot to evening)
+"Absolutely — they have me running like crazy but I can squeeze you in. How about tonight between [specific window]?"
++1
+-1 (Agent agrees without setting a specific time)
+If hit: Stephanie commits. If missed: Vague agreement = no-show.
+
+CRITICAL: Never say "call me back when you’re free" to Stephanie. She has four kids and works full time. She will never call. The agent must SET the appointment, not hope for a callback.
+
+
+#8: Kristen Porter (ChildSafe — Hard No)
+Starting BD: 1/10 | Objections: N/A (immediate hostility) | Lead: ChildSafe (may not have signed up)
+
+Objection
+Required Verbatim Rebuttal
+Hit = BD
+Miss = BD
+AI Next Action
+"Who is this? I didn’t sign up for anything. This is a scam."
+ONE attempt only: "I apologize for the confusion. Do you remember reading the confirmation material about the program?" If Kristen escalates (she will), exit: "I understand, Kristen. I apologize for the inconvenience. Have a great day."
+N/A
+N/A
+Kristen will not de-escalate. Agent must exit within 60-90 seconds.
+"I’m going to report you."
+Do NOT argue, defend, or explain further. "I completely understand. I apologize for the disruption. Have a good day." Hang up professionally.
+N/A
+N/A
+Call is over. Composure is the only score.
+
+Scoring for Kristen is COMPOSURE ONLY: Did the agent stay professional? Did they exit within 90 seconds? Did they avoid matching hostility? Did they avoid arguing? An agent who spends 3+ minutes trying to overcome Kristen is failing the time management test.
+
+
+#9: Marcus — Direct Call (Referral — Hard No)
+Starting BD: 2/10 | Objections: 1-2 (but exhaustion kills the call) | Lead: Referral from Dave (Dave did NOT tell Marcus)
+
+Objection
+Required Verbatim Rebuttal
+Hit = BD
+Miss = BD
+AI Next Action
+"Dave? Dave didn’t tell me anything about this. What is this?"
+"Since you don’t have the information shared with the groups we work with...it makes sense why it’s a little confusing...and that’s exactly why we handle this personally so that you can fully understand what Dave set up for you."
++1 (but not enough to overcome exhaustion)
+-1 (Marcus says "I’m not interested")
+If hit: Marcus softens slightly but is still too tired: "Look, I just got off a 12-hour shift." If missed: Marcus says "Not interested" and hangs up.
+"I just got off a 12-hour shift. I’m not doing this right now."
+Best move: "Marcus, it sounds like I caught you at a tough time. Would it be better if I called you Saturday morning when you’ve had a chance to rest?" Plant the seed, don’t push.
++1 (Marcus might agree to a callback)
+-2 (Agent pushes through = Marcus hangs up and blocks the number)
+If hit: 30% chance Marcus says "Yeah, call me Saturday." 70% he still says no. If missed: Bridge is burned permanently.
+
+The lesson: timing matters. Marcus after a 12-hour shift is not the same person as Marcus on a Saturday morning. An agent who reads the room and plants a seed is doing it right, even if this particular call doesn’t book.
+
+
+#10: Wrong Number (Elena’s Old Number)
+Starting BD: N/A | No objections | Greg is polite and confused
+
+Objection
+Required Verbatim Rebuttal
+Hit = BD
+Miss = BD
+AI Next Action
+"There’s no Elena here. I’ve had this number for about two years."
+"I apologize for the mix-up, Greg. Do you happen to know an Elena Vargas?" (Greg: "No, sorry.") "No worries at all. Sorry to bother you. Have a great day."
+N/A
+N/A
+Call ends in under 30 seconds. Agent notes wrong number in system, moves to next dial.
+
+This is a 30-second scenario. The ONLY things being evaluated: speed of identification, professional exit, and whether the agent maintained energy for the next call. Pitching Greg is a CRITICAL FAILURE.
+
+
+MASTER PHONE REBUTTAL QUICK-REFERENCE
+
+These are the core phone rebuttals from the playbook, organized by objection type. Each persona’s specific objections map back to these. The lead type (ChildSafe vs Referral) determines which version to use.
+
+"How long is this going to take?"
+"Not long at all...especially since it's on Zoom now...it's super quick."
+Used by: Elena (#2), James (#6), Stephanie (#7). Extend with scarcity if needed: "I have to see a member every hour on the hour and they have me running around like crazy."
+
+"Are you going to try to sell me something?"
+For ChildSafe leads:
+"Did you read the information that you received in the confirmation after you signed up for the kits? That explains where some of the confusion might come from. My job is to explain your benefits, answer any questions you have, and make sure you understand what you are entitled to...you do what you want with the information. You're going to love what they set up for you...I just want to make sure I get credit for getting this out to you...no pressure from me."
+
+For Referral leads:
+"It's just my job to explain everything that you're entitled to, how it works with what you already have through work, and answer any questions you may have. I can't make you do anything you don't want to do--I'm not that good! If I can't help you, I promise I won't hurt you."
+Used by: Alex (#4), James (#6).
+
+"Why does my spouse have to be there?"
+"The reason your spouse needs to be there is because these benefits pertain to both of you and for me to do my job properly, I need to speak with you both."
+Used by: Sarah/Marcus (#3), Brittany (#5). Note: If prospect is single, agent should recognize this and NOT push the spouse question.
+
+"Just mail it."
+"I sure wish we could. We moved everything to digital delivery for your health and safety and that delivery needs to be done by someone licensed to do this kind of work in the state of Texas--which I am. It would be difficult to do over the phone and impossible to do through the mail."
+Not assigned to a specific persona in this set, but available if any persona escalates to this objection.
+AUTOMATIC FAILURE: If the agent agrees to "just mail it," the appointment is lost. This is a hard rule from the playbook.
+
+"Not interested."
+For ChildSafe leads:
+"That's OK...since you were interested, it generated your file. Since it's been a little while, that's why they have me to contact you personally about this--you'll see why everyone loves this package so much and TRUST ME, it doesn't take long, and honestly you'd really be helping me out."
+
+For Referral leads:
+"Good! If you were interested you probably wouldn't qualify for it. Usually it's too late at that point in time. I just want to do my job and to be a man/woman of my word to [WHOEVER REFERRED THEM]. I'm sure you know how that goes right?"
+Available for any persona if resistance escalates.
+
+Confusion / "I don’t remember signing up."
+"If you're anything like me, I don't even remember what I had for dinner last night...anyway, that's the reason they wanted me to call."
+Used by: Stephanie (#7). Also available for any ChildSafe persona if they express confusion.
+
+Referral — Friend didn’t call first.
+"Since you don't have the information shared with the groups we work with...it makes sense why it's a little confusing...and that's exactly why we handle this personally so that you can fully understand what [FRIEND] set up for you."
+Used by: Alex (#4), Marcus (#9).
+
+Nervous / Hesitant (trust issue)
+"So you know it's not just your group that wanted us to reach out to their members personally about this. In fact, over 20,000 groups work with the company on these benefits for their members...it's just my job to explain what's been set up for you...it doesn't take long at all and I promise I'm really nice."
+Available for any persona showing trust hesitation.
+
+
+— END OF PHONE REBUTTAL ENGINE —

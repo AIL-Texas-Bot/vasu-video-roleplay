@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VASU AI Training Platform — Sales Training System</title>
+    <meta name="description" content="AI-powered sales training platform for American Income Life insurance agents. Video roleplay, quizzes, drills, and scenario-based coaching.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="logo">
+            <h1>VASU <span>Training Platform</span></h1>
+        </div>
+        <div class="header-stats">
+            <span class="agent-name-badge" id="header-agent-name"></span>
+            <span class="agent-phase-badge" id="header-phase-badge">Phase 1</span>
+        </div>
+    </header>
+
+    <main id="app-container">
+
+        <!-- ============================================================ -->
+        <!-- VIEW: WELCOME / AGENT ONBOARDING                            -->
+        <!-- ============================================================ -->
+        <section id="view-welcome" class="app-view active">
+            <div class="welcome-hero">
+                <h2>Welcome to the<br><span class="gradient-text">VASU Training Platform</span></h2>
+                <p class="subtitle">AI-powered sales training for American Income Life agents</p>
+            </div>
+
+            <div class="welcome-card">
+                <h3>Your Training Journey</h3>
+                <div class="journey-steps">
+                    <div class="journey-step">
+                        <div class="step-number">1</div>
+                        <div class="step-info">
+                            <strong>Learn It</strong>
+                            <p>Watch training videos, then pass the knowledge quiz (80%+)</p>
+                        </div>
+                    </div>
+                    <div class="journey-step">
+                        <div class="step-number">2</div>
+                        <div class="step-info">
+                            <strong>Drill It</strong>
+                            <p>Roleplay each module quarter with AI prospects (score 7.0+)</p>
+                        </div>
+                    </div>
+                    <div class="journey-step">
+                        <div class="step-number">3</div>
+                        <div class="step-info">
+                            <strong>Live It</strong>
+                            <p>Full presentation scenarios with video recording + AI coaching</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="welcome-form">
+                    <label for="agent-name-input">Enter your name to begin</label>
+                    <input type="text" id="agent-name-input" placeholder="Your name" autocomplete="name" maxlength="40">
+                    <button id="start-training-btn" class="btn primary-btn" disabled>Start Training</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- VIEW: MODULE DASHBOARD (Learn + Drill progress)             -->
+        <!-- ============================================================ -->
+        <section id="view-module-dashboard" class="app-view hidden">
+            <div class="dashboard-hero">
+                <h2>Training Modules</h2>
+                <p>Complete each module in order. Videos → Quiz → Drill.</p>
+                <div id="session-stats" class="session-stats hidden"></div>
+                <button id="reset-progress-btn" class="btn ghost-btn" style="margin-top: 0.5rem; font-size: 0.8rem; opacity: 0.6;">🔄 Reset Progress</button>
+            </div>
+
+            <div class="modules-grid" id="modules-grid">
+                <!-- Module 0: Psychology of Buying (no drill) -->
+                <div class="module-card" id="module-0" data-module="0">
+                    <div class="module-header">
+                        <span class="module-number">0</span>
+                        <span class="module-phase-tag">Learn</span>
+                    </div>
+                    <h3>Psychology of Buying</h3>
+                    <p class="module-desc">Foundational theory: the 20-60-20 rule, the Openness Multiplier, and hard rules.</p>
+                    <div class="module-progress">
+                        <div class="progress-item" id="mod0-video-status">
+                            <span class="progress-dot"></span> Watch Video
+                        </div>
+                        <div class="progress-item" id="mod0-quiz-status">
+                            <span class="progress-dot"></span> Pass Quiz (80%+)
+                        </div>
+                    </div>
+                    <button class="btn primary-btn module-action-btn" data-module="0" data-action="start">Begin Module</button>
+                </div>
+
+                <!-- Module 1: The First 25% -->
+                <div class="module-card locked" id="module-1" data-module="1">
+                    <div class="module-header">
+                        <span class="module-number">1</span>
+                        <span class="module-phase-tag">Learn + Drill</span>
+                    </div>
+                    <h3>The First 25%</h3>
+                    <p class="module-desc">Intro, FORM, Why I'm Here, ChildSafe, Will Kit, AIL Plus</p>
+                    <div class="module-progress">
+                        <div class="progress-item" id="mod1-video-status">
+                            <span class="progress-dot"></span> Watch Video
+                        </div>
+                        <div class="progress-item" id="mod1-quiz-status">
+                            <span class="progress-dot"></span> Pass Quiz (80%+)
+                        </div>
+                        <div class="progress-item" id="mod1-drill-status">
+                            <span class="progress-dot"></span> Pass Drill (7.0+)
+                        </div>
+                    </div>
+                    <button class="btn primary-btn module-action-btn" data-module="1" data-action="start" disabled>🔒 Locked</button>
+                </div>
+
+                <!-- Module 2: The Trust Arc -->
+                <div class="module-card locked" id="module-2" data-module="2">
+                    <div class="module-header">
+                        <span class="module-number">2</span>
+                        <span class="module-phase-tag">Learn + Drill</span>
+                    </div>
+                    <h3>The Trust Arc</h3>
+                    <p class="module-desc">AD&D, Emergency Contacts, Referrals, Transition</p>
+                    <div class="module-progress">
+                        <div class="progress-item" id="mod2-video-status">
+                            <span class="progress-dot"></span> Watch Video
+                        </div>
+                        <div class="progress-item" id="mod2-quiz-status">
+                            <span class="progress-dot"></span> Pass Quiz (80%+)
+                        </div>
+                        <div class="progress-item" id="mod2-drill-status">
+                            <span class="progress-dot"></span> Pass Drill (7.0+)
+                        </div>
+                    </div>
+                    <button class="btn primary-btn module-action-btn" data-module="2" data-action="start" disabled>🔒 Locked</button>
+                </div>
+
+                <!-- Module 3: The Middle of the Room -->
+                <div class="module-card locked" id="module-3" data-module="3">
+                    <div class="module-header">
+                        <span class="module-number">3</span>
+                        <span class="module-phase-tag">Learn + Drill</span>
+                    </div>
+                    <h3>The Middle of the Room</h3>
+                    <p class="module-desc">Survey, Mandatory Letter, List of Concerns, Affordability</p>
+                    <div class="module-progress">
+                        <div class="progress-item" id="mod3-video-status">
+                            <span class="progress-dot"></span> Watch Video
+                        </div>
+                        <div class="progress-item" id="mod3-quiz-status">
+                            <span class="progress-dot"></span> Pass Quiz (80%+)
+                        </div>
+                        <div class="progress-item" id="mod3-drill-status">
+                            <span class="progress-dot"></span> Pass Drill (7.0+)
+                        </div>
+                    </div>
+                    <button class="btn primary-btn module-action-btn" data-module="3" data-action="start" disabled>🔒 Locked</button>
+                </div>
+
+                <!-- Module 4: The Final 25% -->
+                <div class="module-card locked" id="module-4" data-module="4">
+                    <div class="module-header">
+                        <span class="module-number">4</span>
+                        <span class="module-phase-tag">Learn + Drill</span>
+                    </div>
+                    <h3>The Final 25%</h3>
+                    <p class="module-desc">Benefits, Two-Job Close, Health Qs, Solidification</p>
+                    <div class="module-progress">
+                        <div class="progress-item" id="mod4-video-status">
+                            <span class="progress-dot"></span> Watch Video
+                        </div>
+                        <div class="progress-item" id="mod4-quiz-status">
+                            <span class="progress-dot"></span> Pass Quiz (80%+)
+                        </div>
+                        <div class="progress-item" id="mod4-drill-status">
+                            <span class="progress-dot"></span> Pass Drill (7.0+)
+                        </div>
+                    </div>
+                    <button class="btn primary-btn module-action-btn" data-module="4" data-action="start" disabled>🔒 Locked</button>
+                </div>
+
+                <!-- Phase 3: Scenarios (locked until all drills pass) -->
+                <div class="module-card scenario-card locked" id="module-scenarios">
+                    <div class="module-header">
+                        <span class="module-number">★</span>
+                        <span class="module-phase-tag phase-3">Live It</span>
+                    </div>
+                    <h3>Full Scenario Mode</h3>
+                    <p class="module-desc">10 progressively harder full-presentation scenarios with video recording + AI evaluation.</p>
+                    <div class="module-progress">
+                        <div class="progress-item" id="scenario-unlock-status">
+                            <span class="progress-dot"></span> Clear all 4 module drills to unlock
+                        </div>
+                    </div>
+                    <button class="btn primary-btn module-action-btn" id="enter-scenarios-btn" disabled>🔒 Complete All Drills First</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- VIEW: VIDEO MODULE (Phase 1: Learn)                          -->
+        <!-- ============================================================ -->
+        <section id="view-video" class="app-view hidden">
+            <div class="video-module-container">
+                <div class="video-module-header">
+                    <button class="btn ghost-btn back-to-modules-btn">← Back</button>
+                    <h2 id="video-module-title">Module 0: Psychology of Buying</h2>
+                </div>
+                <div class="video-player-wrapper" id="video-player-wrapper">
+                    <!-- YouTube embed (shown when video exists) -->
+                    <iframe id="video-youtube-embed"
+                            class="youtube-embed hidden"
+                            width="100%" height="100%"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                    </iframe>
+
+                    <!-- Placeholder (shown when no video yet) -->
+                    <div class="video-placeholder" id="video-placeholder">
+                        <div class="video-placeholder-icon">🎬</div>
+                        <h3 id="video-placeholder-title">Module Video</h3>
+                        <p>Video content is being developed. For now, review the module material and proceed to the quiz when ready.</p>
+                    </div>
+
+                    <!-- Continue button (always shown at bottom) -->
+                    <div class="video-continue-bar">
+                        <button class="btn primary-btn" id="mark-video-watched-btn">I've Watched the Video — Continue to Quiz</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- VIEW: QUIZ (Phase 1: Test knowledge)                          -->
+        <!-- ============================================================ -->
+        <section id="view-quiz" class="app-view hidden">
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <button class="btn ghost-btn back-to-modules-btn">← Back</button>
+                    <h2 id="quiz-module-title">Module Quiz</h2>
+                </div>
+                <div id="quiz-content">
+                    <!-- Dynamically rendered by quizView.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- VIEW: DRILL (Phase 2: Voice roleplay via ElevenLabs WebRTC)   -->
+        <!-- ============================================================ -->
+        <section id="view-drill" class="app-view hidden">
+            <div class="drill-container voice-drill">
+                <div class="drill-header">
+                    <div>
+                        <h2 id="drill-title">Module 1 Drill</h2>
+                        <p id="drill-subtitle">Voice Roleplay: The First 25% with Mike &amp; Daisy Vasu</p>
+                    </div>
+                    <div class="drill-timer" id="drill-timer">00:00</div>
+                </div>
+
+                <!-- Voice Drill Main Area -->
+                <div class="voice-drill-area">
+                    <!-- Connecting Overlay -->
+                    <div id="drill-connecting-overlay" class="drill-overlay">
+                        <div class="drill-overlay-content">
+                            <div class="connecting-ring-drill"></div>
+                            <h3>Connecting to Mike Vasu...</h3>
+                            <p>Setting up voice roleplay session</p>
+                        </div>
+                    </div>
+
+                    <!-- Voice Active State -->
+                    <div id="drill-voice-active" class="drill-voice-active hidden">
+                        <!-- AI Avatar / Status -->
+                        <div class="voice-avatar-section">
+                            <div class="voice-avatar" id="drill-voice-avatar">
+                                <div class="avatar-ring" id="drill-avatar-ring"></div>
+                                <div class="avatar-icon">🎙️</div>
+                            </div>
+                            <div class="voice-persona-name">Mike &amp; Daisy Vasu</div>
+                            <div class="voice-status" id="drill-voice-status">Connecting...</div>
+                        </div>
+
+                        <!-- Voice Visualizer -->
+                        <div class="voice-visualizer" id="drill-visualizer">
+                            <div class="viz-bar"></div>
+                            <div class="viz-bar"></div>
+                            <div class="viz-bar"></div>
+                            <div class="viz-bar"></div>
+                            <div class="viz-bar"></div>
+                            <div class="viz-bar"></div>
+                            <div class="viz-bar"></div>
+                        </div>
+
+                        <!-- Mic Status -->
+                        <div class="mic-status-bar" id="drill-mic-status">
+                            <span class="mic-dot"></span>
+                            <span class="mic-text">AI is listening... speak now</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="drill-voice-controls">
+                    <button id="drill-end-btn" class="btn danger-btn">End Drill</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- VIEW: DRILL RESULTS                                          -->
+        <!-- ============================================================ -->
+        <section id="view-drill-results" class="app-view hidden">
+            <div class="drill-results-container">
+                <div class="drill-results-header">
+                    <h2>Drill Results</h2>
+                    <div class="drill-composite-score" id="drill-composite-score">--/10</div>
+                    <div class="drill-verdict" id="drill-verdict">Evaluating...</div>
+                </div>
+                <div id="drill-loading-state" class="ai-loading-state">
+                    <div class="spinner"></div>
+                    <p>AI is evaluating your drill performance...</p>
+                </div>
+                <div id="drill-results-content" class="hidden">
+                    <div class="drill-score-breakdown">
+                        <div class="score-bar-item">
+                            <span class="score-bar-label">Script Mastery (40%)</span>
+                            <div class="score-bar-track"><div class="score-bar-fill" id="script-bar"></div></div>
+                            <span class="score-bar-value" id="script-value">0</span>
+                        </div>
+                        <div class="score-bar-item">
+                            <span class="score-bar-label">Tone (30%)</span>
+                            <div class="score-bar-track"><div class="score-bar-fill" id="tone-bar"></div></div>
+                            <span class="score-bar-value" id="tone-value">0</span>
+                        </div>
+                        <div class="score-bar-item">
+                            <span class="score-bar-label">Flow (30%)</span>
+                            <div class="score-bar-track"><div class="score-bar-fill" id="flow-bar"></div></div>
+                            <span class="score-bar-value" id="flow-value">0</span>
+                        </div>
+                    </div>
+                    <div class="coaching-summary" id="drill-coaching"></div>
+                    <div class="drill-result-actions">
+                        <button id="drill-retry-btn" class="btn secondary-btn">Retry Drill</button>
+                        <button id="drill-continue-btn" class="btn primary-btn hidden">Continue →</button>
+                        <button id="drill-back-btn" class="btn ghost-btn">Back to Modules</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- VIEW: SCENARIO DASHBOARD (Phase 3: Level select)             -->
+        <!-- ============================================================ -->
+        <section id="view-dashboard" class="app-view hidden">
+            <div class="dashboard-hero">
+                <h2>Select Your Training Scenario</h2>
+                <p>Complete each level with a score of 70+ to unlock the next difficulty.</p>
+                <div id="scenario-session-stats" class="session-stats hidden"></div>
+            </div>
+
+            <div class="levels-grid">
+                <!-- Level 1 -->
+                <div class="level-card unlocked" id="level-1" data-level="1">
+                    <div class="level-header">
+                        <span class="level-badge">Level 1</span>
+                        <span class="level-status" id="level-1-status">Unlocked</span>
+                    </div>
+                    <h3>Foundation</h3>
+                    <p>Build confidence with cooperative prospects. Focus on script accuracy and natural delivery.</p>
+                    <button class="btn primary-btn start-roleplay-btn" data-level="1">Start Level 1 Roleplay</button>
+                </div>
+
+                <!-- Level 2 -->
+                <div class="level-card locked" id="level-2" data-level="2">
+                    <div class="level-header">
+                        <span class="level-badge">Level 2</span>
+                        <span class="level-status" id="level-2-status">🔒 Score 70%+ on Level 1</span>
+                    </div>
+                    <h3>Adaptation</h3>
+                    <p>Handle common objections and distractions while maintaining your presentation flow.</p>
+                    <button class="btn primary-btn start-roleplay-btn" data-level="2" disabled>Start Level 2 Roleplay</button>
+                </div>
+
+                <!-- Level 3 -->
+                <div class="level-card locked" id="level-3" data-level="3">
+                    <div class="level-header">
+                        <span class="level-badge">Level 3</span>
+                        <span class="level-status" id="level-3-status">🔒 Score 70%+ on Level 2</span>
+                    </div>
+                    <h3>Mastery</h3>
+                    <p>Full-difficulty scenarios with resistant prospects, hard objections, and complex situations.</p>
+                    <button class="btn primary-btn start-roleplay-btn" data-level="3" disabled>Start Level 3 Roleplay</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- VIEW: LIVE ROLEPLAY (Phase 3: Video recording)               -->
+        <!-- ============================================================ -->
+        <section id="view-roleplay" class="app-view hidden">
+            <div class="roleplay-layout">
+                <!-- Lead Card Sidebar -->
+                <aside class="lead-card" id="lead-card">
+                    <div class="lead-card-header">
+                        <span class="lead-type-badge" id="lead-type-badge">Child Safe Kit</span>
+                    </div>
+                    <h3 id="lead-name">—</h3>
+                    <div class="lead-details">
+                        <div class="lead-detail"><span class="lead-label">Location</span><span id="lead-city">—</span></div>
+                        <div class="lead-detail"><span class="lead-label">Kids</span><span id="lead-kids">—</span></div>
+                    </div>
+                    <div class="lead-note">
+                        <p>All other details must be discovered through rapport building during the call.</p>
+                    </div>
+                </aside>
+
+                <!-- Main Roleplay Area -->
+                <div class="roleplay-container">
+                    <div class="roleplay-header">
+                        <div class="roleplay-info">
+                            <h2>Live Roleplay</h2>
+                            <p id="prospect-info">Loading prospect...</p>
+                        </div>
+                        <div class="timer" id="recording-timer">00:00</div>
+                    </div>
+
+                    <div class="video-container">
+                        <video id="webcam-preview" autoplay muted playsinline></video>
+                        <div class="ai-status-indicator">
+                            <div class="pulse-ring"></div>
+                            <span class="ai-status-text">AI Listening...</span>
+                        </div>
+                    </div>
+
+                    <div class="roleplay-controls">
+                        <button id="end-roleplay-btn" class="btn danger-btn">End Roleplay</button>
+                    </div>
+
+                    <!-- Permissions/Initialization Overlay -->
+                    <div id="camera-overlay" class="overlay">
+                        <div class="overlay-content">
+                            <h3>Initializing Camera &amp; Agent...</h3>
+                            <p>Please allow camera and microphone access to begin the video roleplay.</p>
+                            <p id="camera-error" class="camera-error hidden"></p>
+                            <button id="init-camera-btn" class="btn primary-btn">Enable Camera</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- VIEW: SELF-SCORE (Phase 3: Rubric + video playback)          -->
+        <!-- ============================================================ -->
+        <section id="view-self-score" class="app-view hidden">
+            <div class="score-split-layout">
+                <div class="video-playback-side">
+                    <h3>Review Your Performance</h3>
+                    <video id="recorded-video" controls playsinline></video>
+                    <div class="instructions-panel">
+                        <h4>Instructions:</h4>
+                        <p>Watch your recorded video. Score yourself honestly using the 100-point rubric on the right. <strong>You must complete this before seeing the AI's evaluation.</strong></p>
+                    </div>
+                </div>
+
+                <div class="scorecard-side">
+                    <div class="scorecard-header">
+                        <h3>Self-Score Rubric</h3>
+                        <div class="points-tally">Total: <span id="self-score-total">0</span>/100</div>
+                    </div>
+                    <form id="self-score-form">
+                        <div class="rubric-section">
+                            <h4>Verbatim Accuracy (70 pts)</h4>
+                            <div class="rubric-item">
+                                <label for="block1">Block 1: Intro & Rapport (10 pts)</label>
+                                <select name="block1" id="block1"><option value="0">0</option><option value="2">2</option><option value="5">5</option><option value="8">8</option><option value="10">10</option></select>
+                            </div>
+                            <div class="rubric-item">
+                                <label for="block2">Block 2: "Why I'm Here" (10 pts)</label>
+                                <select name="block2" id="block2"><option value="0">0</option><option value="2">2</option><option value="5">5</option><option value="8">8</option><option value="10">10</option></select>
+                            </div>
+                            <div class="rubric-item">
+                                <label for="block3">Block 3: No-Cost Benefits (10 pts)</label>
+                                <select name="block3" id="block3"><option value="0">0</option><option value="2">2</option><option value="5">5</option><option value="8">8</option><option value="10">10</option></select>
+                            </div>
+                            <div class="rubric-item">
+                                <label for="block4">Block 4: ADD Certificate (10 pts)</label>
+                                <select name="block4" id="block4"><option value="0">0</option><option value="2">2</option><option value="5">5</option><option value="8">8</option><option value="10">10</option></select>
+                            </div>
+                            <div class="rubric-item">
+                                <label for="block5">Block 5: Emergency Contacts (10 pts)</label>
+                                <select name="block5" id="block5"><option value="0">0</option><option value="2">2</option><option value="5">5</option><option value="8">8</option><option value="10">10</option></select>
+                            </div>
+                            <div class="rubric-item">
+                                <label for="block6">Block 6: Referral Collection (15 pts)</label>
+                                <select name="block6" id="block6"><option value="0">0</option><option value="4">4</option><option value="8">8</option><option value="12">12</option><option value="15">15</option></select>
+                            </div>
+                            <div class="rubric-item">
+                                <label for="block7">Block 7: Rapport Quality & Control (5 pts)</label>
+                                <select name="block7" id="block7"><option value="0">0</option><option value="1">1</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+                            </div>
+                        </div>
+
+                        <div class="rubric-section">
+                            <h4>Visual Presence (30 pts)</h4>
+                            <div class="rubric-item">
+                                <label for="vis1">Framing & Lighting (5 pts)</label>
+                                <select name="vis1" id="vis1"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+                            </div>
+                            <div class="rubric-item">
+                                <label for="vis2">Eye Contact & Expressions (5 pts)</label>
+                                <select name="vis2" id="vis2"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+                            </div>
+                            <div class="rubric-item">
+                                <label for="vis3">Hand Gestures & Body Language (5 pts)</label>
+                                <select name="vis3" id="vis3"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+                            </div>
+                            <div class="rubric-item">
+                                <label for="vis4">Pacing & Tone (5 pts)</label>
+                                <select name="vis4" id="vis4"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+                            </div>
+                            <div class="rubric-item">
+                                <label for="vis5">First Names & Tie-Downs (5 pts)</label>
+                                <select name="vis5" id="vis5"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+                            </div>
+                            <div class="rubric-item">
+                                <label for="vis6">Trust & Professionalism (5 pts)</label>
+                                <select name="vis6" id="vis6"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn primary-btn submit-score-btn">Submit Self-Score & Get AI Evaluation</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- VIEW: AI EVALUATION (Phase 3: Results + coaching)            -->
+        <!-- ============================================================ -->
+        <section id="view-evaluation" class="app-view hidden">
+            <div class="eval-header">
+                <h2>Evaluation Results</h2>
+                <div class="final-score-stamp" id="final-score-stamp">--/100</div>
+                <div class="eval-verdict" id="eval-verdict">Evaluating...</div>
+            </div>
+
+            <!-- Loader -->
+            <div id="ai-loading-state" class="ai-loading-state">
+                <div class="spinner"></div>
+                <p>Gemini is watching your video, analyzing delivery, and scoring against the rubric...</p>
+            </div>
+
+            <!-- Results container -->
+            <div id="ai-results-container" class="hidden">
+                <!-- Mock AI notice — hidden once real Gemini evaluation is live -->
+                <div id="mock-ai-notice" class="mock-notice hidden">
+                    ⚠️ <strong>Dev Mode:</strong> This evaluation used simulated AI scoring. Real Gemini video analysis will replace this.
+                </div>
+                <div class="coaching-summary" id="coaching-summary">
+                    <!-- Dynamic coaching text injected here -->
+                </div>
+
+                <div class="comparison-table-wrapper">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Criteria</th>
+                                <th>Your Score</th>
+                                <th>AI Score</th>
+                                <th>Difference</th>
+                                <th>AI Feedback</th>
+                            </tr>
+                        </thead>
+                        <tbody id="comparison-tbody">
+                            <!-- Rows injected via JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="eval-actions">
+                    <button id="retry-btn" class="btn secondary-btn">Retry Level</button>
+                    <button id="next-level-btn" class="btn primary-btn hidden">Proceed to Next Level</button>
+                    <button id="return-dashboard-btn" class="btn ghost-btn">Return to Dashboard</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

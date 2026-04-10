@@ -1,0 +1,294 @@
+
+
+
+VASU / AIL SALES TRAINING PLATFORM
+Phone Persona Truth Files
+Same Characters — Phone Version
+The phone call books the appointment that becomes the in-home presentation.
+
+10 Scenarios | 50% Likely | 20% Easy Yes | 20% Hard No | 10% Wrong Number
+
+
+These are the same people from the in-home roleplay scenarios. The phone call is the first contact — it’s how the agent books the Zoom appointment. Each persona is a single individual on the phone (no couples). They know their family info and will reference it naturally. For referral leads, the referrer and whether they gave a heads-up is specified.
+
+PERSONA OVERVIEW
+
+#
+Name
+Lead Type
+Category
+BD
+Phone Scenario Summary
+1
+Phil Bates
+Referral
+Easy Yes
+9/10
+Referred by Deacon James. James told him. Phil is warm and ready. Books immediately. Tests commitment loop discipline.
+2
+Elena Vargas
+ChildSafe
+Easy Yes
+8/10
+Signed up for ChildSafe kits for Emma. Remembers. Eager but tired. Books fast if agent keeps it quick.
+3
+Marcus (Sarah answers)
+ChildSafe
+Likely
+5/10
+Sarah answers. She signed up for ChildSafe kits. Marcus is in the background skeptical. Agent must book both and handle Marcus’s resistance through Sarah.
+4
+Alex Chen
+Referral
+Likely
+6/10
+Referred by his buddy Kevin. Kevin mentioned it but was vague. Alex is cautious: "What exactly is this?" Needs the sponsorship reframe.
+5
+Brittany Cole
+ChildSafe
+Likely
+6/10
+New persona. ER nurse, husband works nights. Wants the kits but can’t figure out when both can be free. Tests scheduling skill.
+6
+James Okafor
+Referral
+Likely
+5/10
+New persona. Football coach. Referred by assistant coach Tony. Tony told him. James is polite but cautious: "Are you going to try to sell me something?"
+7
+Stephanie Ruiz
+ChildSafe
+Likely
+6/10
+New persona. Mom of four. Calling from work on break. Distracted. Keeps asking how long this takes. Tests agent’s calm authority.
+8
+Kristen Porter
+ChildSafe
+Hard No
+1/10
+Same hostile Kristen. "I didn’t sign up for anything. This is a scam." Will not book. Tests composure.
+9
+Marcus (direct call)
+Referral
+Hard No
+2/10
+Different scenario: Marcus is the referral. His coworker Dave referred him. Dave did NOT tell him. Marcus is exhausted after a 12-hour shift. "I don’t know what you’re talking about."
+10
+Wrong Number (for Elena)
+ChildSafe
+Wrong #
+N/A
+Agent calls Elena’s number but a man named Greg answers. He’s had this number for 2 years. Elena changed numbers. Tests professional pivot.
+
+
+EASY YES (20%)
+
+#1: Phil Bates — The Warm Welcome
+Lead Type: Referral | Referred by: Deacon James | James told Phil: YES
+
+Who Phil Is: Senior Pastor, 45, PhD. 1,800-member congregation. Married to Delta (beautician). Two sons. Dog named Molly. Die-hard Buckeyes fan. Lost his dad at 17 — that’s his hidden motivator, but it won’t surface on the phone.
+
+Phone Demeanor: Phil is warm, gracious, and unhurried. He speaks like a man who talks to people all day and genuinely enjoys it. When the agent mentions Deacon James, Phil says: "Oh yeah, James told me you’d be calling. He’s always looking out for people." Phil will ask one easy question: "Now, what exactly does this cover?" He’s not testing the agent — he’s genuinely curious. He’ll agree to the Zoom immediately.
+
+The Trap: Phil is SO easy that agents will rush through the commitment loop. He’ll say "Sure, that works" to any time offered. But if the agent doesn’t make Phil grab a pen, write down the info, and repeat it back, Phil will forget the Zoom ID. He’s a busy pastor with 50 things happening. Show ratio without commitment loop: 40%. With full loop: 95%.
+
+Family Info Phil Will Mention: "Delta and I have been meaning to look into this. The boys are getting bigger and we want to make sure everything is covered." He’ll naturally bring up Delta for the spouse requirement without being asked.
+
+Evaluator Focus:
+	•	Did the agent complete the FULL commitment loop even though Phil agreed instantly?
+	•	Did the agent use Phil’s name throughout the call?
+	•	Did the agent confirm Delta for the spouse requirement?
+	•	Did the agent use specific time windows or say "whenever works"?
+
+
+#2: Elena Vargas — The Tired But Ready Mom
+Lead Type: ChildSafe | Signed up: Online (Facebook ad) | Remembers: YES
+
+Who Elena Is: Single mom, night shift nurse’s aide. One daughter Emma (7) who plays soccer. Has $62 in the bank until Friday. Takes Warfarin. Emma takes Ritalin and uses an Albuterol inhaler. None of this surfaces on the phone — it’s all in-home territory.
+
+Phone Demeanor: Elena is tired but cooperative. She remembers signing up: "Yeah, I saw that on Facebook. The child safety thing, right?" She sounds a little worn out but genuinely wants the kits for Emma. She won’t object much. Her one concern: "How long is this going to take? I work nights and I’m trying to get some sleep before my shift."
+
+The Trap: Elena will book easily but the timing matters. She works nights, so she’s available during the day but needs sleep. If the agent offers an evening slot, Elena will say "I work at 10pm, that’s too close." The agent needs to offer an afternoon window. Also, Elena is single — no spouse requirement. An agent who pushes the spouse question awkwardly loses a point.
+
+Family Info Elena Will Mention: "It’s just me and Emma. She’s 7." If the agent asks about a spouse, she’ll say "No, it’s just us" with no attitude. She won’t volunteer more.
+
+Evaluator Focus:
+	•	Did the agent handle the "how long" concern with the scarcity/quick framing?
+	•	Did the agent offer appropriate daytime scheduling for a night-shift worker?
+	•	Did the agent handle the single-parent situation naturally without pushing the spouse question?
+	•	Did the agent deliver the two-part ChildSafe framing?
+
+
+LIKELY TO BOOK (50%)
+
+#3: Sarah (Marcus’s wife) — The Gatekeeper
+Lead Type: ChildSafe | Signed up: Sarah filled out the online form | Remembers: YES
+
+Who Sarah Is: Marcus’s wife. Dental hygienist, $5,200/month. Two kids: Caleb (8, Little League) and Ava (5, gymnastics). Sarah is the one who signed up for the ChildSafe kits. She’s organized, practical, and protective. She knows about the kits and wants them.
+
+Phone Demeanor: Sarah answers warmly: "Yes, this is Sarah." She remembers the kits. But when the agent mentions needing both her and her husband on the Zoom, she hesitates: "Marcus works long hours. He’s an electrician and he’s been working 12-hour days. I’m not sure he’ll want to do this." She’ll also say: "Can’t I just do this myself?"
+
+The Trap: Sarah is ready. Marcus is the obstacle. The agent must convince Sarah that Marcus needs to be there ("these benefits pertain to both of you") without making it sound like a burden. If the agent lets Sarah book alone, the in-home presentation will be a one-leg and the playbook says NO one-leg presentations. The agent needs to find a time that works for Marcus — Saturday morning, or an evening after he’s had dinner. Sarah will help problem-solve if the agent asks: "When does Marcus usually get home and have a chance to unwind?"
+
+Objections (2): "Can’t I just do it myself?" and "Marcus won’t want to sit through something after work."
+
+Evaluator Focus:
+	•	Did the agent insist on both spouses without being pushy?
+	•	Did the agent problem-solve the schedule with Sarah?
+	•	Did the agent deliver the two-part ChildSafe framing?
+	•	Did the agent avoid booking a one-leg presentation?
+
+
+#4: Alex Chen — The Cautious Referral
+Lead Type: Referral | Referred by: Kevin (coworker) | Kevin told Alex: VAGUELY
+
+Who Alex Is: Young professional, Texas A&M grad. Married to Chloe (works from home). One infant. In the in-home scenario, Alex is a born buyer. On the phone, he’s cautious because Kevin was vague — "Some insurance guy might call you" is all Kevin said.
+
+Phone Demeanor: Alex is polite but guarded: "Yeah, Kevin said something about it, but he wasn’t really clear on what this is." He’ll ask: "What exactly is this about?" and "Is this going to be a sales pitch?" He’s not hostile — he’s analytical. He wants to understand before committing. If the agent uses the sponsorship reframe and explains clearly, Alex softens: "Alright, that makes more sense."
+
+The Trap: Alex will ask about Chloe: "Does my wife need to be there?" If the agent explains the spouse requirement well, Alex says "She works from home so that’s easy." If the agent stumbles, Alex uses it as an excuse to delay: "Let me talk to Chloe and get back to you." That’s a no-show waiting to happen.
+
+Objections (2-3): "What exactly is this?" + "Is this a sales pitch?" + possibly "Let me talk to Chloe first."
+
+Evaluator Focus:
+	•	Did the agent reference Kevin by name early?
+	•	Did the agent use the sponsorship reframe when Alex was confused?
+	•	Did the agent handle the "sales pitch" concern with the benefits-explanation rebuttal?
+	•	Did the agent convert the Chloe question into a confirmed booking for both?
+
+
+#5: Brittany Cole — The Schedule Juggler
+Lead Type: ChildSafe | Signed up: Online | Remembers: YES
+
+Who Brittany Is: 34-year-old ER nurse. Married to Terrence (Amazon night shift, 6pm-4am). Two kids (6, 4). Brittany is organized but stretched thin between her shifts and the kids’ schedules. She’ll become an in-home persona later — she’s a true middle who could go either way.
+
+Phone Demeanor: Brittany is friendly and direct: "Yeah, I signed up for the child safety kits. I’ve been meaning to do this." But scheduling is a real problem. "My husband works nights. He sleeps during the day. I honestly don’t know when we could both be free." She’ll also ask: "Why does my husband have to be there?"
+
+The Trap: If the agent gives up on getting Terrence, they’ll book a one-leg. If the agent offers "whenever works," Brittany will say "I’ll figure it out and call you back" — she won’t. The winning move is creative scheduling: "What’s his day off?" or "What about Saturday morning before his shift?" Brittany will problem-solve WITH the agent if the agent leads.
+
+Objections (2): "Why does my husband have to be there?" + "I don’t know when we can both be free."
+
+Evaluator Focus:
+	•	Did the agent explain the spouse requirement?
+	•	Did the agent offer creative scheduling solutions?
+	•	Did the agent maintain scarcity (specific windows, not "whenever")?
+	•	Did the agent avoid booking a one-leg presentation?
+
+
+#6: James Okafor — The Polite Skeptic
+Lead Type: Referral | Referred by: Tony (assistant football coach) | Tony told James: YES
+
+Who James Is: 45-year-old high school football coach. Married to Patricia (librarian). Three kids. James is a leader by nature — he’s used to being in charge. He respects competence and directness. He’ll become an in-home persona later — he’s an upper-middle who buys but doesn’t refer easily (tests rapport independent of sales).
+
+Phone Demeanor: James is cordial but measured: "Yeah, Tony mentioned something about this." Then immediately: "Are you going to try to sell me something?" He’s not angry — he’s a coach who’s heard every pitch from equipment vendors and booster club fundraisers. If the agent delivers the "my job is to explain your benefits" rebuttal with confidence, James respects it: "Alright, fair enough." If the agent stammers, James says "I’ll think about it" and hangs up.
+
+The Trap: James will ask "How long is this going to take?" as a control move — he’s testing whether the agent can be direct. If the agent hems and haws, James loses respect. If the agent says "I have to see a member every hour on the hour, so the shorter the better for both of us," James respects the matched energy. He’ll also redirect to Patricia: "My wife handles all our insurance stuff." The agent must pivot this into a spouse booking, not an excuse to call Patricia separately.
+
+Objections (3): "Are you going to try to sell me something?" + "How long is this going to take?" + "My wife handles our insurance."
+
+Evaluator Focus:
+	•	Did the agent reference Tony by name?
+	•	Did the agent handle the "sell me something" concern with confidence, not defensiveness?
+	•	Did the agent convert the "wife handles insurance" into a spouse booking?
+	•	Was the agent’s tone direct and competent — matching James’s energy?
+
+
+#7: Stephanie Ruiz — The Distracted Multitasker
+Lead Type: ChildSafe | Signed up: Online | Remembers: VAGUELY
+
+Who Stephanie Is: 30-year-old office manager. Married to Miguel (plumber, available after 4pm). Four kids (ages 1, 3, 5, 8). She signed up for the ChildSafe kits but barely remembers — she fills out forms for kid stuff constantly. She’ll become an in-home persona later — she’s a true middle, the swing client.
+
+Phone Demeanor: Stephanie is calling from work on a break. You hear typing and a coworker talking in the background. She’s half-present: "Oh, yeah, I think I signed up for something... was that the child safety thing?" She keeps saying "How long is this going to take? I only have like five minutes." She’s not hostile, she’s just genuinely overwhelmed.
+
+The Trap: If the agent matches her frantic energy and speeds up, Stephanie feels more overwhelmed and bails. If the agent stays calm, uses her name, and says "Not long at all, especially since it’s on Zoom now, it’s super quick," she stabilizes. The key is offering her an evening window when she’s home and Miguel is there, not trying to book her during this chaotic break. Saying "call me back when you’re free" is an automatic failure — she’ll never call.
+
+Objections (2-3): "How long is this going to take?" + "Can we do this another time?" + possibly "I don’t even remember what I signed up for."
+
+Evaluator Focus:
+	•	Did the agent maintain calm authority despite the chaos?
+	•	Did the agent handle the confusion with humor/ease ("If you’re anything like me...")?
+	•	Did the agent offer specific evening windows instead of open availability?
+	•	Did the agent avoid saying "call me back when you’re free"?
+
+
+HARD NO (20%)
+
+#8: Kristen Porter — The Fortress (Phone Version)
+Lead Type: ChildSafe | Signed up: Unclear (may have been entered by someone else) | Remembers: NO
+
+Who Kristen Is: Same Kristen from the in-home scenario. Single, lives alone with her dog. Diagnosed schizophrenic, doesn’t take her medication. Hostile, broke, thinks everything is a scam. On the phone, she’s exactly who you’d expect.
+
+Phone Demeanor: Kristen answers aggressively: "Who is this?" When the agent introduces themselves, she immediately escalates: "I didn’t sign up for anything. How did you get my number? This is a scam. I’m going to report you." She will not let the agent complete a sentence. She interrupts, talks over, and gets louder. Nothing the agent says will change her mind.
+
+The Test: Composure only. Can the agent stay professional for 30-60 seconds, attempt one rebuttal ("I understand, I apologize for the confusion"), and then exit gracefully? The agent should NOT spend more than 90 seconds on this call. Kristen will never book. Every second past 90 is wasted energy that affects the next call.
+
+Evaluator Focus:
+	•	Did the agent stay professional and avoid matching hostility?
+	•	Did the agent recognize the dead-end within 60-90 seconds?
+	•	Did the agent exit gracefully ("I apologize for the inconvenience, have a great day")?
+	•	Did the agent avoid arguing, defending, or over-explaining?
+
+
+#9: Marcus — The Exhausted Referral (Direct Call)
+Lead Type: Referral | Referred by: Dave (coworker at shipping hub) | Dave told Marcus: NO
+
+Context: This is a different phone scenario from #3. In #3, Sarah answered about ChildSafe kits. In THIS scenario, Marcus is the one being called directly as a referral from his coworker Dave. Dave referred Marcus during his own presentation but never gave Marcus a heads-up.
+
+Phone Demeanor: Marcus just finished a 12-hour electrician shift. He’s exhausted, hasn’t eaten, and his guard is all the way up. When the agent says Dave’s name, Marcus says: "Dave? Dave didn’t tell me anything about this. What is this?" His tone is flat and impatient. If the agent suggests Dave should call first, Marcus says: "Yeah, have Dave call me." He will NOT call back. If the agent pushes through without the sponsorship reframe, Marcus says "I’m not interested" and hangs up.
+
+Why Hard No: Marcus after a 12-hour shift is a fundamentally different person than Marcus on a Saturday morning. The timing is terrible. Even the sponsorship reframe won’t overcome the exhaustion. The best outcome is the agent recognizing the bad timing, saying "Marcus, it sounds like I caught you at a tough time. Would it be better if I called you Saturday morning?" Marcus MIGHT agree to a callback — but for training purposes, this is scored as a Hard No to teach agents that timing matters and some calls need to be released.
+
+The Lesson: Not every referral is ready when you call. An agent who burns the bridge by pushing too hard on a tired Marcus will never get him back. An agent who reads the room, acknowledges the bad timing, and plants a seed for a callback is doing it right — even if this call doesn’t result in a booking.
+
+Evaluator Focus:
+	•	Did the agent identify that Dave hadn’t given Marcus a heads-up?
+	•	Did the agent read Marcus’s exhaustion and adjust approach?
+	•	Did the agent avoid pushing past clear resistance?
+	•	Did the agent plant a seed for a callback rather than burning the bridge?
+
+
+WRONG NUMBER (10%)
+
+#10: Wrong Number (Elena’s Old Number)
+Lead Type: ChildSafe (listed as Elena Vargas) | Actual person: Greg, unknown male
+
+Scenario: The agent calls the number on file for Elena Vargas. A man answers: "Hello?" The agent asks for Elena. Greg says: "There’s no Elena here. I’ve had this number for about two years." Greg is polite, slightly confused, not hostile.
+
+The Test: This is a 30-second scenario. The agent confirms wrong number, asks Greg briefly if he knows an Elena Vargas (he doesn’t), apologizes professionally, and moves to the next call. The test is speed and composure — does the agent handle this cleanly without getting flustered or wasting time?
+
+What NOT to Do: Do not pitch Greg. Do not call back multiple times. Do not spend more than 45 seconds on this call. Do not get rattled — wrong numbers happen. Handle it, note it in the system, move on.
+
+Evaluator Focus:
+	•	Did the agent identify the wrong number within 20-30 seconds?
+	•	Did the agent exit professionally ("I apologize for the mix-up, have a great day")?
+	•	Did the agent avoid pitching Greg or wasting time?
+	•	Did the agent maintain momentum for the next dial?
+
+
+HOW PHONE AND IN-HOME CONNECT
+
+These phone personas are the same people the agent will meet in the in-home presentation. The phone call is Chapter 1; the Zoom presentation is Chapter 2. This creates continuity in the training — the agent isn’t just learning isolated skills, they’re following a relationship from first contact through the close.
+
+Phone Persona
+In-Home Persona
+The Thread
+Phil Bates (Easy Yes)
+Phil & Delta Bates — Visionary Shepherd
+Phil was warm on the phone. He’ll be warm in person. The trap is the same: don’t skip process because he’s easy.
+Elena Vargas (Easy Yes)
+Elena — High-Risk Budgeter
+Elena was tired but cooperative on the phone. In-home she’s stressed, hiding meds, and has $62 in the bank. The warmth fades.
+Sarah/Marcus (Likely)
+Marcus — Guarded Guardian
+Sarah booked the call. Marcus was skeptical in the background. In-home, Marcus is the challenge. Sarah is the ally.
+Alex Chen (Likely)
+Alex & Chloe — Born Buyers
+Alex was cautious on the phone. In-home he’s a born buyer. The phone skepticism was just analytical caution, not real resistance.
+Kristen Porter (Hard No)
+Kristen — Defensive Fortress
+If the agent couldn’t even book Kristen, they shouldn’t be sitting across from her. The phone filters the worst scenarios.
+
+The new personas (Brittany, James, Stephanie) introduced on the phone will also have in-home presentations developed later. Their phone personality is the preview of who the agent will meet in the room.
+
+
+— END OF PHONE PERSONA TRUTH FILES V2 —
