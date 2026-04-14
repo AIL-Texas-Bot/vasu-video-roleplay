@@ -551,11 +551,53 @@ function updateAIStatusIndicator(status) {
 // SCENARIO DASHBOARD
 // ---------------------------------------------------------------------------
 function updateScenarioDashboard() {
+    // Session stats
     const stats = getStats();
     const statEl = document.getElementById('scenario-session-stats');
     if (stats.totalSessions > 0 && statEl) {
         statEl.textContent = `${stats.totalSessions} sessions • Avg: ${stats.avgAiScore}/100 • Best: ${stats.bestScore}/100 • Pass rate: ${stats.passRate}%`;
         statEl.classList.remove('hidden');
+    }
+
+    // Re-render level unlock state from persistent state
+    const state = getState();
+    for (let level = 1; level <= 3; level++) {
+        const card = document.getElementById(`level-${level}`);
+        const btn = card?.querySelector('.start-roleplay-btn');
+        const statusEl = document.getElementById(`level-${level}-status`);
+        if (!card || !btn) continue;
+
+        const isUnlocked = state.levelsUnlocked[level];
+        const bestScore = state.levelsBestScore[level] || 0;
+
+        if (isUnlocked) {
+            card.classList.remove('locked');
+            card.classList.add('unlocked');
+            btn.disabled = false;
+
+            if (bestScore > 0) {
+                statusEl.textContent = `Best: ${bestScore}/100`;
+                if (bestScore >= 70) {
+                    statusEl.textContent += ' ✅';
+                }
+            } else {
+                statusEl.textContent = 'Unlocked';
+            }
+        } else {
+            card.classList.add('locked');
+            card.classList.remove('unlocked');
+            btn.disabled = true;
+            statusEl.textContent = `🔒 Score 70%+ on Level ${level - 1}`;
+        }
+    }
+
+    // Show/hide "Next Level" button on eval results if applicable
+    const nextLevelBtn = document.getElementById('next-level-btn');
+    if (nextLevelBtn && SESSION.activeLevel && SESSION.activeLevel < 3) {
+        const nextUnlocked = state.levelsUnlocked[SESSION.activeLevel + 1];
+        if (nextUnlocked) {
+            nextLevelBtn.classList.remove('hidden');
+        }
     }
 }
 
@@ -656,8 +698,18 @@ async function startViewEvaluation() {
         stamp.style.color = 'var(--danger)';
     }
 
-    if (!aiData.usedRealAI) {
-        document.getElementById('mock-ai-notice')?.classList.remove('hidden');
+    // Show appropriate notice based on evaluation provider
+    const mockNotice = document.getElementById('mock-ai-notice');
+    if (mockNotice) {
+        if (!aiData.usedRealAI) {
+            mockNotice.innerHTML = '⚠️ <strong>Offline Mode:</strong> No AI evaluation was available. Scores are estimated from your self-assessment.';
+            mockNotice.classList.remove('hidden');
+        } else if (aiData.provider === 'claude-fallback') {
+            mockNotice.innerHTML = '⚠️ <strong>Fallback Mode:</strong> Gemini video analysis was unavailable. Claude provided text-based scoring calibration.';
+            mockNotice.classList.remove('hidden');
+        } else {
+            mockNotice.classList.add('hidden');
+        }
     }
 
     document.getElementById('coaching-summary').innerHTML = aiData.coaching;

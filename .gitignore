@@ -12,3 +12,8 @@ node_modules/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Reference docs (not deployed)
+*.docx
+bundle.py
+VASU_VIDEO_ROLEPLAY_CODE.md

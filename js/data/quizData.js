@@ -58,7 +58,7 @@ export const QUIZ_DATA = {
           "After they've signed the initial paperwork"
         ],
         correct: 1,
-        explanation: "Rapport comes first, હંમેશા. The moment you lead with the product, you become a salesperson. Lead with genuine interest and connection."
+        explanation: "Rapport comes first, always. The moment you lead with the product, you become a salesperson. Lead with genuine interest and connection."
       }
     ]
   },
