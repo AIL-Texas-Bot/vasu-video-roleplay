@@ -1,23 +1,8 @@
 // netlify/functions/evaluate.js
-// =============================================================================
-// Gemini Video Evaluation Proxy — Netlify Serverless Function
-// =============================================================================
-// Receives a recorded roleplay video + scenario context from the browser,
-// sends it inline (base64) to Gemini generateContent, and returns
-// structured scoring JSON.
-//
-// Uses inline data instead of the File API for simplicity and speed.
-// Gemini supports inline video up to 20MB which covers roleplay recordings.
-// =============================================================================
-
 const { GoogleGenerativeAI } = require("@google/generative-ai");
 const busboy = require("busboy");
 const { Readable } = require("stream");
 
-// Hardcoded fallback — .env vars may not inject in all Netlify dev configs
-const GEMINI_KEY_FALLBACK = "AIzaSyBLgiw-UcBjgKlLnOv47wGyXXMlIaZs8uU";
-
-// --- Parse multipart form data from the request ---
 function parseMultipart(event) {
   return new Promise((resolve, reject) => {
     const fields = {};
@@ -35,19 +20,11 @@ function parseMultipart(event) {
       const chunks = [];
       fileMimeType = info.mimeType || "video/webm";
       file.on("data", (data) => chunks.push(data));
-      file.on("end", () => {
-        fileBuffer = Buffer.concat(chunks);
-      });
+      file.on("end", () => { fileBuffer = Buffer.concat(chunks); });
     });
 
-    bb.on("field", (fieldname, val) => {
-      fields[fieldname] = val;
-    });
-
-    bb.on("finish", () => {
-      resolve({ fields, fileBuffer, fileMimeType });
-    });
-
+    bb.on("field", (fieldname, val) => { fields[fieldname] = val; });
+    bb.on("finish", () => resolve({ fields, fileBuffer, fileMimeType }));
     bb.on("error", reject);
 
     const bodyBuffer = event.isBase64Encoded
@@ -61,7 +38,6 @@ function parseMultipart(event) {
   });
 }
 
-// --- Build the evaluation prompt ---
 function buildEvaluationPrompt(scenario, selfScore) {
   return `
 You are an expert sales trainer evaluating an American Income Life insurance agent.
@@ -111,83 +87,65 @@ REQUIRED JSON RESPONSE SCHEMA:
 `.trim();
 }
 
-// =============================================================================
-// HANDLER
-// =============================================================================
+const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type",
+};
+
 exports.handler = async function (event, context) {
-  // --- CORS preflight ---
   if (event.httpMethod === "OPTIONS") {
-    return {
-      statusCode: 204,
-      headers: {
-        "Access-Control-Allow-Origin": "*",
-        "Access-Control-Allow-Methods": "POST, OPTIONS",
-        "Access-Control-Allow-Headers": "Content-Type",
-      },
-      body: "",
-    };
+    return { statusCode: 204, headers: CORS_HEADERS, body: "" };
   }
 
   if (event.httpMethod !== "POST") {
-    return { statusCode: 405, body: "Method Not Allowed" };
+    return { statusCode: 405, headers: CORS_HEADERS, body: "Method Not Allowed" };
   }
 
-  const apiKey = process.env.VASU_GEMINI_KEY || GEMINI_KEY_FALLBACK;
-  console.log(`[evaluate] Using API key: ${apiKey.substring(0, 10)}...${apiKey.substring(apiKey.length - 4)}`);
-  console.log(`[evaluate] Key source: ${process.env.VASU_GEMINI_KEY ? 'env' : 'fallback'}`);
+  // API key from environment ONLY — no fallback hardcoded key
+  const apiKey = process.env.VASU_GEMINI_KEY;
+  if (!apiKey) {
+    console.error("[evaluate] VASU_GEMINI_KEY not set in environment");
+    return {
+      statusCode: 500,
+      headers: { "Content-Type": "application/json", ...CORS_HEADERS },
+      body: JSON.stringify({ error: "Gemini API key not configured." }),
+    };
+  }
 
   try {
-    // 1. Parse the multipart upload from the browser
     const { fields, fileBuffer, fileMimeType } = await parseMultipart(event);
 
     if (!fileBuffer || fileBuffer.length === 0) {
       return {
         statusCode: 400,
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...CORS_HEADERS },
         body: JSON.stringify({ error: "No video file received." }),
       };
     }
 
     const scenario = JSON.parse(fields.scenarioData || "{}");
     const selfScore = JSON.parse(fields.selfScore || "{}");
-
     const sizeMB = (fileBuffer.length / 1024 / 1024).toFixed(2);
     console.log(`[evaluate] Received ${sizeMB} MB video for scenario: ${scenario.id}`);
 
-    // 2. Convert video to base64 for inline data
     const videoBase64 = fileBuffer.toString("base64");
-    console.log(`[evaluate] Encoded video to base64 (${(videoBase64.length / 1024 / 1024).toFixed(2)} MB)`);
-
-    // 3. Call Gemini generateContent with inline video data
     const genAI = new GoogleGenerativeAI(apiKey);
     const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
-
     const prompt = buildEvaluationPrompt(scenario, selfScore);
 
-    console.log("[evaluate] Sending video to Gemini for evaluation...");
-
     const result = await model.generateContent([
-      {
-        inlineData: {
-          mimeType: fileMimeType,
-          data: videoBase64,
-        },
-      },
+      { inlineData: { mimeType: fileMimeType, data: videoBase64 } },
       { text: prompt },
     ]);
 
     const responseText = result.response.text();
-    console.log("[evaluate] Gemini raw response:", responseText.substring(0, 300));
-
-    // 4. Parse the JSON response — strip markdown fences if present
     let cleaned = responseText.trim();
-    if (cleaned.startsWith("```")) {
-      cleaned = cleaned.replace(/^```(?:json)?\n?/, "").replace(/\n?```$/, "");
+    if (cleaned.startsWith("\`\`\`")) {
+      cleaned = cleaned.replace(/^\`\`\`(?:json)?\n?/, "").replace(/\n?\`\`\`$/, "");
     }
 
     const evaluation = JSON.parse(cleaned);
-
-    // Add metadata
     evaluation.scenarioId = scenario.id;
     evaluation.usedRealAI = true;
 
@@ -195,26 +153,16 @@ exports.handler = async function (event, context) {
 
     return {
       statusCode: 200,
-      headers: {
-        "Content-Type": "application/json",
-        "Access-Control-Allow-Origin": "*",
-      },
+      headers: { "Content-Type": "application/json", ...CORS_HEADERS },
       body: JSON.stringify(evaluation),
     };
 
   } catch (error) {
     console.error("[evaluate] Error:", error);
-
     return {
       statusCode: 500,
-      headers: {
-        "Content-Type": "application/json",
-        "Access-Control-Allow-Origin": "*",
-      },
-      body: JSON.stringify({
-        error: error.message,
-        usedRealAI: false,
-      }),
+      headers: { "Content-Type": "application/json", ...CORS_HEADERS },
+      body: JSON.stringify({ error: error.message, usedRealAI: false }),
     };
   }
 };

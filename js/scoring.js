@@ -1,59 +1,56 @@
 // js/scoring.js
 
 export function updateSelfScoreTotal() {
-    const form = document.getElementById('self-score-form');
-    const totalEl = document.getElementById('self-score-total');
-    let total = 0;
-    let allFilled = true;
+  const form = document.getElementById("self-score-form");
+  const totalEl = document.getElementById("self-score-total");
+  const submitBtn = document.getElementById("submit-self-score-btn"); // FIXED ID
+  let total = 0;
+  let allFilled = true;
 
-    // Verbatim Blocks (7)
-    for (let i = 1; i <= 7; i++) {
-        const val = form.elements[`block${i}`].value;
-        if (val) {
-            total += parseInt(val, 10);
-        } else {
-            allFilled = false;
-        }
+  // Verbatim Blocks (7) — use select dropdowns
+  for (let i = 1; i <= 7; i++) {
+    const select = form.elements[`block${i}`];
+    if (select && select.value !== "") {
+      total += parseInt(select.value, 10);
+    } else {
+      allFilled = false;
     }
+  }
 
-    // Visual Stars (6)
-    for (let i = 1; i <= 6; i++) {
-        const selected = form.querySelector(`input[name="vis${i}"]:checked`);
-        if (selected) {
-            total += parseInt(selected.value, 10);
-        } else {
-            allFilled = false;
-        }
+  // Visual Presence (6) — FIXED: use select dropdowns, not radio inputs
+  for (let i = 1; i <= 6; i++) {
+    const select = form.elements[`vis${i}`];
+    if (select && select.value !== "") {
+      total += parseInt(select.value, 10);
+    } else {
+      allFilled = false;
     }
+  }
 
-    totalEl.textContent = total;
-    
-    // Enable submit if all elements have values
-    document.getElementById('submit-self-score').disabled = !allFilled;
-    
-    return total;
+  if (totalEl) totalEl.textContent = total;
+  if (submitBtn) submitBtn.disabled = !allFilled;
+
+  return total;
 }
 
 export function getSelfScoreData() {
-    const form = document.getElementById('self-score-form');
-    const data = {
-        verbatim: {},
-        visual: {},
-        total: 0
-    };
+  const form = document.getElementById("self-score-form");
+  const data = { verbatim: {}, visual: {}, total: 0 };
 
-    for (let i = 1; i <= 7; i++) {
-        data.verbatim[`block${i}`] = parseInt(form.elements[`block${i}`].value, 10);
-        data.total += data.verbatim[`block${i}`];
-    }
+  for (let i = 1; i <= 7; i++) {
+    const val = parseInt(form.elements[`block${i}`]?.value || "0", 10);
+    data.verbatim[`block${i}`] = val;
+    data.total += val;
+  }
 
-    for (let i = 1; i <= 6; i++) {
-        const selected = form.querySelector(`input[name="vis${i}"]:checked`);
-        data.visual[`vis${i}`] = parseInt(selected.value, 10);
-        data.total += data.visual[`vis${i}`];
-    }
+  // FIXED: read from select elements, not radio inputs
+  for (let i = 1; i <= 6; i++) {
+    const val = parseInt(form.elements[`vis${i}`]?.value || "1", 10);
+    data.visual[`vis${i}`] = val;
+    data.total += val;
+  }
 
-    return data;
+  return data;
 }
 
 // Mock AI Evaluation function

@@ -1,149 +1,77 @@
 // js/engine/drillEngine.js
-// =============================================================================
-// DRILL ENGINE — ElevenLabs WebRTC Voice Roleplay for Module Drills
-// =============================================================================
-// Uses the proven WebRTC pattern from vasu-trainer.
-// Each drill connects to the Mike Vasu drill agent on ElevenLabs.
-// Dynamic variables scope the AI's behavior to the current module.
-// =============================================================================
+import { Conversation } from "https://esm.sh/@elevenlabs/client@0.14.0";
+import { MODULE_MAP } from "../data/personas.js";
 
-import { Conversation } from 'https://esm.sh/@elevenlabs/client@0.14.0';
-import { DRILL_PERSONA, MODULE_MAP } from '../data/personas.js';
-
-// --- Agent Configuration ---
-const AGENT_IDS = {
-    mikeDrill: 'agent_8901knqjkwhaf5nremnpr37jvhsv', // Mike Vasu - Drill Persona
-};
-
-// --- State ---
 let _conversation = null;
-let _moduleId = null;
+let _isActive = false;
 let _isEnding = false;
-let _onModeChange = null;
-let _onConnect = null;
-let _onDisconnect = null;
-let _onError = null;
+let _callbacks = null;
 
-/**
- * Start a voice drill session for a specific module.
- * Connects to ElevenLabs WebRTC and returns when connected.
- * 
- * @param {number} moduleId - 1–4
- * @param {Object} callbacks
- * @param {Function} callbacks.onModeChange - Called with 'speaking' or 'listening'
- * @param {Function} callbacks.onConnect - Called when WebRTC connects
- * @param {Function} callbacks.onDisconnect - Called when session ends
- * @param {Function} callbacks.onError - Called on error
- * @returns {Promise<void>}
- */
-export async function startDrill(moduleId, callbacks = {}) {
-    _moduleId = moduleId;
-    _isEnding = false;
-    _onModeChange = callbacks.onModeChange || null;
-    _onConnect = callbacks.onConnect || null;
-    _onDisconnect = callbacks.onDisconnect || null;
-    _onError = callbacks.onError || null;
+export async function startDrill(moduleId, callbacks) {
+  _callbacks = callbacks;
+  _isEnding = false;
+  _isActive = false;
 
-    const mod = MODULE_MAP[moduleId];
-    console.log(`[drillEngine] Starting voice drill for Module ${moduleId}: ${mod.name}`);
-    console.log(`[drillEngine] Sections: ${mod.sections.join(', ')}`);
+  const modInfo = MODULE_MAP[moduleId];
+  if (!modInfo || !modInfo.agentId) {
+    throw new Error(`No agent configured for module ${moduleId}`);
+  }
 
-    // Build the dynamic variables for this drill
-    const drillPersona = DRILL_PERSONA;
-    const leadContextString = buildLeadContext(drillPersona);
-    const moduleSection = mod.name;
-    const persona = `cooperative and realistic. You engage genuinely but don't carry the conversation. You are practicing the ${mod.name} section.`;
+  console.log(`[drillEngine] Starting drill for Module ${moduleId}: ${modInfo.name}`);
 
-    try {
-        // 1. Fetch Signed URL from Netlify backend
-        const agentId = AGENT_IDS.mikeDrill;
-        const response = await fetch(`/.netlify/functions/agent?agentId=${agentId}`);
-        
-        if (!response.ok) {
-            const errorText = await response.text();
-            throw new Error("Backend auth failed: " + errorText);
-        }
-        
-        const data = await response.json();
-        if (!data.signedUrl) throw new Error("No signed URL received.");
+  // Fetch signed URL from Netlify proxy
+  const response = await fetch(`/.netlify/functions/agent?agentId=${modInfo.agentId}`);
+  if (!response.ok) {
+    const errorText = await response.text();
+    throw new Error("Backend auth failed: " + errorText);
+  }
 
-        // 2. Start WebRTC Session with dynamic variables
-        _conversation = await Conversation.startSession({
-            signedUrl: data.signedUrl,
-            dynamicVariables: {
-                leadContextString,
-                moduleSection,
-                persona
-            },
-            onConnect: () => {
-                console.log("[drillEngine] WebRTC connected");
-                if (_onConnect) _onConnect();
-            },
-            onDisconnect: () => {
-                console.log("[drillEngine] WebRTC disconnected");
-                if (!_isEnding && _onDisconnect) _onDisconnect();
-            },
-            onError: (error) => {
-                console.error("[drillEngine] WebRTC error:", error);
-                if (_onError) _onError(error);
-            },
-            onModeChange: (mode) => {
-                if (_onModeChange) _onModeChange(mode);
-            }
-        });
+  const data = await response.json();
+  if (!data.signedUrl) throw new Error("No signed URL received.");
 
-    } catch (err) {
-        console.error("[drillEngine] Failed to start drill:", err);
-        if (_onError) _onError(err);
-        throw err;
-    }
+  const leadContext = `You are Mike Vasu. You are a ${moduleId <= 2 ? "warm and cooperative" : "engaged but thinking about cost"} prospect. Your wife Daisy is present. You have two kids. You work as a warehouse supervisor. This is a roleplay training session. The agent is practicing Module ${moduleId}: ${modInfo.name}. Stay in character as a genuine prospect. ${modInfo.drillPersona || ""}`;
+
+  _conversation = await Conversation.startSession({
+    signedUrl: data.signedUrl,
+    dynamicVariables: {
+      leadContextString: leadContext,
+      persona: modInfo.drillPersona || "Cooperative",
+      leadType: "Drill Session",
+    },
+    onConnect: () => {
+      console.log("[drillEngine] Connected");
+      _isActive = true;
+      callbacks.onConnect?.();
+    },
+    onDisconnect: () => {
+      console.log("[drillEngine] Disconnected");
+      _isActive = false;
+      if (!_isEnding) callbacks.onDisconnect?.();
+    },
+    onError: (error) => {
+      console.error("[drillEngine] Error:", error);
+      _isActive = false;
+      callbacks.onError?.(error);
+    },
+    onModeChange: (mode) => {
+      callbacks.onModeChange?.(mode);
+    },
+  });
 }
 
-/**
- * End the voice drill session.
- * @returns {Promise<{ moduleId: number }>}
- */
 export async function endDrill() {
-    _isEnding = true;
-    console.log(`[drillEngine] Ending voice drill for Module ${_moduleId}`);
-
-    if (_conversation) {
-        const conv = _conversation;
-        _conversation = null;
-        try {
-            await conv.endSession();
-        } catch (e) {
-            console.log("[drillEngine] End session error (non-fatal):", e);
-        }
-    }
-
-    return { moduleId: _moduleId };
+  if (!_conversation || _isEnding) return;
+  _isEnding = true;
+  _isActive = false;
+  const conv = _conversation;
+  _conversation = null;
+  try {
+    await conv.endSession();
+  } catch (e) {
+    console.log("[drillEngine] End session (non-fatal):", e);
+  }
 }
 
-/**
- * Check if a drill session is active.
- * @returns {boolean}
- */
 export function isDrillActive() {
-    return _conversation !== null && !_isEnding;
-}
-
-/**
- * Get the current module ID.
- * @returns {number|null}
- */
-export function getCurrentModuleId() {
-    return _moduleId;
-}
-
-
-// ---------------------------------------------------------------------------
-// Helper: Build Lead Context String
-// ---------------------------------------------------------------------------
-function buildLeadContext(persona) {
-    return `Your name is ${persona.name}. You are ${persona.age} years old. ${persona.occupation}. ` +
-        `Your wife is ${persona.spouseName}. She is a ${persona.spouseOccupation}. ` +
-        `Your kids are: ${persona.kids.map(k => `${k.name} (${k.age}, ${k.traits})`).join(', ')}. ` +
-        `You live in ${persona.location}. ${persona.recreation}. ` +
-        `Your monthly income is ${persona.income}. Your mortgage is ${persona.mortgage}.`;
+  return _isActive;
 }

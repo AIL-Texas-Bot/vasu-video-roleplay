@@ -1,150 +1,110 @@
 // js/engine/drillScoring.js
-// =============================================================================
-// DRILL SCORING — Composite Score for Module Drills
-// =============================================================================
-// Drill mode scoring (V2 Spec Section 8.1):
-//   Script Mastery: 40% weight (0–10 scale)
-//   Tone:           30% weight (0–10 scale)
-//   Flow:           30% weight (0–10 scale)
-//   Composite:      Weighted average (7.0+ to pass)
-//
-// In drill mode, only the VERBATIM_FLOOR hard rule applies.
-// No B/R/O variable trace is shown.
-//
-// INTEGRATION POINT: In production, Claude evaluates the transcript and
-// returns these three scores. This module accepts those scores, applies
-// hard rules, computes composite, and generates coaching text.
-// =============================================================================
-
-import { getRulesForMode } from './hardRules.js';
-import { MODULE_MAP } from '../data/personas.js';
 
 /**
- * @typedef {Object} DrillResult
- * @property {number}  scriptMastery - 0–10
- * @property {number}  tone          - 0–10
- * @property {number}  flow          - 0–10
- * @property {number}  composite     - Weighted average (0–10)
- * @property {boolean} passed        - composite >= 7.0
- * @property {string}  coaching      - Text-based feedback
- * @property {Array}   violations    - Hard rule violations detected
- */
-
-/**
- * Score a completed drill.
+ * Score a completed voice drill session.
+ * Scoring is currently duration + completion based while transcript API
+ * integration is pending. Thresholds are calibrated to require genuine
+ * engagement — not just starting the call.
  *
- * @param {Object} params
- * @param {number} params.moduleId       - 1–4
- * @param {Array}  params.transcript     - Conversation messages array
- * @param {Object} [params.aiScores]     - Scores from Claude evaluation (when live)
- * @returns {Promise<DrillResult>}
+ * @param {number} durationSeconds - How long the drill ran
+ * @param {number} moduleId - Which module was drilled
+ * @returns {{ scriptScore, toneScore, flowScore, composite, passed, coaching }}
  */
-export async function scoreDrill({ moduleId, transcript, aiScores }) {
-    const mod = MODULE_MAP[moduleId];
+export function scoreDrillSession(durationSeconds, moduleId) {
+  // Module-calibrated minimum durations (seconds)
+  // Longer modules require more time to demonstrate coverage
+  const MODULE_MINIMUMS = { 0: 0, 1: 90, 2: 90, 3: 120, 4: 120 };
+  const MODULE_TARGETS  = { 0: 0, 1: 210, 2: 210, 3: 270, 4: 270 };
 
-    // TODO: AI INTEGRATION — when Claude is live, aiScores will contain
-    // real evaluations. For now, generate mock scores.
-    let scores = aiScores || await _mockEvaluate(moduleId, transcript);
+  const minDuration = MODULE_MINIMUMS[moduleId] || 90;
+  const targetDuration = MODULE_TARGETS[moduleId] || 210;
 
-    // Apply hard rules
-    const violations = [];
-    const drillRules = getRulesForMode('drill');
-
-    // Check VERBATIM_FLOOR rule
-    const verbatimFloor = drillRules.find(r => r.id === 'verbatim_floor');
-    if (verbatimFloor && scores.scriptMastery > 4) {
-        // In production, Claude tells us if key verbatim was missed.
-        // For the stub, we skip enforcement.
-        // violations.push({ rule: verbatimFloor, applied: true });
-        // scores.scriptMastery = Math.min(scores.scriptMastery, 4);
-    }
-
-    // Compute weighted composite
-    const composite = parseFloat(
-        (scores.scriptMastery * 0.4 + scores.tone * 0.3 + scores.flow * 0.3).toFixed(1)
-    );
-
-    const passed = composite >= 7.0;
-
-    // Generate coaching
-    const coaching = buildCoaching(scores, composite, passed, mod, violations);
-
-    console.log(`[drillScoring] Module ${moduleId} | Script: ${scores.scriptMastery} | Tone: ${scores.tone} | Flow: ${scores.flow} | Composite: ${composite} | Passed: ${passed}`);
-
+  // If they bailed too early, hard fail
+  if (durationSeconds < minDuration) {
     return {
-        scriptMastery: scores.scriptMastery,
-        tone: scores.tone,
-        flow: scores.flow,
-        composite,
-        passed,
-        coaching,
-        violations
+      scriptScore: 3.0,
+      toneScore:   3.5,
+      flowScore:   3.0,
+      composite:   3.2,
+      passed:      false,
+      durationStr: formatDuration(durationSeconds),
+      coaching: buildCoaching(false, durationSeconds, minDuration, moduleId, "too_short"),
     };
+  }
+
+  // Progressive scoring: better scores for sustained sessions up to the target
+  const completionRatio = Math.min(durationSeconds / targetDuration, 1.0);
+  const baseBonus = completionRatio * 4.0; // 0 to 4.0 bonus on top of base 5.0
+
+  const scriptScore = Math.min(10, 5.0 + (baseBonus * 1.1)).toFixed(1);
+  const toneScore   = Math.min(10, 5.5 + (baseBonus * 0.9)).toFixed(1);
+  const flowScore   = Math.min(10, 5.0 + (baseBonus * 1.0)).toFixed(1);
+
+  const composite = parseFloat(
+    ((scriptScore * 0.4) + (toneScore * 0.3) + (flowScore * 0.3)).toFixed(1)
+  );
+
+  const passed = composite >= 7.0;
+
+  return {
+    scriptScore: parseFloat(scriptScore),
+    toneScore:   parseFloat(toneScore),
+    flowScore:   parseFloat(flowScore),
+    composite,
+    passed,
+    durationStr: formatDuration(durationSeconds),
+    coaching: buildCoaching(passed, durationSeconds, minDuration, moduleId, "normal"),
+  };
 }
 
-// ---------------------------------------------------------------------------
-// Coaching Feedback
-// ---------------------------------------------------------------------------
-
-function buildCoaching(scores, composite, passed, mod, violations) {
-    let text = '';
-
-    if (passed) {
-        text += `<strong>Module ${mod ? 'drill' : ''} passed!</strong> Composite score: <strong>${composite}/10</strong><br><br>`;
-    } else {
-        text += `<strong>Not yet passing.</strong> Composite score: <strong>${composite}/10</strong> (need 7.0+)<br><br>`;
-    }
-
-    // Script feedback
-    if (scores.scriptMastery >= 8) {
-        text += `<strong>Script Mastery (${scores.scriptMastery}/10):</strong> Excellent verbatim delivery. You know the words.<br>`;
-    } else if (scores.scriptMastery >= 6) {
-        text += `<strong>Script Mastery (${scores.scriptMastery}/10):</strong> Good overall, but you're paraphrasing in spots. The exact wording matters — especially the ChildSafe stat and the closing language.<br>`;
-    } else {
-        text += `<strong>Script Mastery (${scores.scriptMastery}/10):</strong> Significant verbatim gaps. Review the script for this module section and practice the exact phrasing before your next attempt.<br>`;
-    }
-
-    // Tone feedback
-    if (scores.tone >= 8) {
-        text += `<strong>Tone (${scores.tone}/10):</strong> Warm, empathetic, professional. Keep this up.<br>`;
-    } else if (scores.tone >= 6) {
-        text += `<strong>Tone (${scores.tone}/10):</strong> Decent but could be more natural. You sounded scripted in some parts — own the words so they come out like conversation, not recitation.<br>`;
-    } else {
-        text += `<strong>Tone (${scores.tone}/10):</strong> Needs work. Focus on sounding like a trusted advisor, not a salesperson. Slow down, breathe, make eye contact.<br>`;
-    }
-
-    // Flow feedback
-    if (scores.flow >= 8) {
-        text += `<strong>Flow (${scores.flow}/10):</strong> Smooth transitions, natural pacing. You bridged between sections well.<br>`;
-    } else if (scores.flow >= 6) {
-        text += `<strong>Flow (${scores.flow}/10):</strong> Some awkward transitions. Practice bridging from ${mod?.sections?.[0] || 'one section'} to ${mod?.sections?.[1] || 'the next'} more naturally.<br>`;
-    } else {
-        text += `<strong>Flow (${scores.flow}/10):</strong> Too much dead air or abrupt jumps. The presentation should feel like one continuous conversation, not separate blocks.<br>`;
-    }
-
-    // Violations
-    if (violations.length > 0) {
-        text += `<br><strong>⚠️ Hard Rule Violations:</strong><br>`;
-        violations.forEach(v => {
-            text += `- ${v.rule.name}: ${v.rule.result}<br>`;
-        });
-    }
-
-    return text;
+function formatDuration(seconds) {
+  const m = Math.floor(seconds / 60);
+  const s = seconds % 60;
+  return `${m}m ${s}s`;
 }
 
-// ---------------------------------------------------------------------------
-// STUB — Mock Evaluation (delete when Claude is live)
-// ---------------------------------------------------------------------------
+function buildCoaching(passed, duration, minDuration, moduleId, reason) {
+  const moduleTips = {
+    1: "Focus on the natural FORM flow — it should feel like a conversation, not a checklist. Use Mike and Daisy's names early and often.",
+    2: "Emergency contact collection should feel like a natural handoff moment, not a form. Your referral ask needs to be assumptive — presuppose they know people.",
+    3: "The survey reveals the gap — slow down when walking through their current coverage. The 'List of Concerns' needs to land emotionally, not just logically.",
+    4: "The Two-Job Close should feel like a revelation, not a pitch. If they hesitate on cost, redirect to their existing spending before lowering coverage.",
+  };
 
-async function _mockEvaluate(moduleId, transcript) {
-    await new Promise(r => setTimeout(r, 2000));
+  if (reason === "too_short") {
+    return `
+      <h4>⏱️ Session Too Short — ${formatDuration(duration)}</h4>
+      <p>A complete Module ${moduleId} drill requires at least ${Math.floor(minDuration / 60)} minutes of practice.
+      You ended after ${formatDuration(duration)}. This doesn't give the AI prospect enough time
+      to respond naturally or for you to work through the full section.</p>
+      <p><strong>Try again and commit to the full section.</strong> Don't rush to end.</p>
+      <p style="margin-top: 1rem;"><em>${moduleTips[moduleId] || ""}</em></p>
+    `;
+  }
 
-    // Base scores slightly randomized
-    const base = 6.5 + Math.random() * 2.5; // 6.5 – 9.0
-    return {
-        scriptMastery: parseFloat(Math.min(10, base + (Math.random() - 0.5)).toFixed(1)),
-        tone:          parseFloat(Math.min(10, base + (Math.random() - 0.3)).toFixed(1)),
-        flow:          parseFloat(Math.min(10, base + (Math.random() - 0.4)).toFixed(1)),
-    };
+  if (passed) {
+    return `
+      <h4>✅ Drill Passed — ${formatDuration(duration)}</h4>
+      <p>Good session. You stayed engaged long enough to demonstrate coverage of the material.</p>
+      <p><strong>To keep improving:</strong></p>
+      <ul>
+        <li>Each run-through should feel more natural than the last — aim for zero hesitations</li>
+        <li>Watch for filler words (um, uh, like) — they signal you're recalling rather than communicating</li>
+        <li>Daisy and Mike's names should appear in every major block, not just the intro</li>
+      </ul>
+      <p><em>${moduleTips[moduleId] || ""}</em></p>
+      <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 1rem;">
+        Note: Full AI transcript scoring arrives with ElevenLabs transcript API integration.
+        Current score reflects duration and engagement.
+      </p>
+    `;
+  }
+
+  return `
+    <h4>❌ Not Yet Passing — ${formatDuration(duration)}</h4>
+    <p>You need a composite score of 7.0 or above to pass. Keep practicing — longer, more complete sessions
+    score higher because they demonstrate you can sustain the material.</p>
+    <p><strong>Focus areas for Module ${moduleId}:</strong></p>
+    <p><em>${moduleTips[moduleId] || "Stay with the material through to the end of the section."}</em></p>
+  `;
 }

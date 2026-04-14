@@ -1,154 +1,145 @@
 // js/views/quizView.js
-// =============================================================================
-// QUIZ VIEW — Renders quiz, grades, and gates progression
-// =============================================================================
+import { QUIZ_DATA } from "../data/quizData.js";
+import { recordQuizAttempt } from "../engine/stateManager.js";
 
-import { QUIZ_BANKS } from '../data/quizBanks.js';
-import { recordQuizAttempt } from '../engine/stateManager.js';
-
-let _currentQuiz = null;
-let _currentModuleId = null;
+let _currentModule = null;
 let _currentIndex = 0;
 let _answers = [];
-let _onComplete = null;
+let _questions = [];
+let _callback = null;
 
-/**
- * Start a quiz for the given module.
- * @param {number} moduleId - 0–4
- * @param {Function} onComplete - Callback with { score, passed, action }
- */
-export function startQuiz(moduleId, onComplete) {
-    _currentQuiz = QUIZ_BANKS[moduleId];
-    _currentModuleId = moduleId;
-    _currentIndex = 0;
-    _onComplete = onComplete;
+export function startQuiz(moduleId, callback) {
+  _currentModule = moduleId;
+  _callback = callback;
+  _currentIndex = 0;
+  _answers = [];
 
-    if (!_currentQuiz) {
-        console.error(`[quizView] No quiz bank for module ${moduleId}`);
-        return;
-    }
+  const moduleData = QUIZ_DATA[moduleId];
+  if (!moduleData) {
+    console.error(`[quizView] No quiz data for module ${moduleId}`);
+    callback({ action: "continue" });
+    return;
+  }
 
-    _answers = new Array(_currentQuiz.questions.length).fill(null);
-    renderQuestion();
+  _questions = [...moduleData.questions];
+  renderQuestion();
 }
 
-/** Render the current question into the DOM. */
 function renderQuestion() {
-    const q = _currentQuiz.questions[_currentIndex];
-    const total = _currentQuiz.questions.length;
-    const container = document.getElementById('quiz-content');
+  const container = document.getElementById("quiz-content");
+  if (!container) return;
 
-    container.innerHTML = `
-        <div class="quiz-progress">
-            <div class="quiz-progress-bar" style="width: ${((_currentIndex + 1) / total) * 100}%"></div>
-        </div>
-        <div class="quiz-meta">
-            <span class="quiz-module-name">${_currentQuiz.moduleName}</span>
-            <span class="quiz-counter">Question ${_currentIndex + 1} of ${total}</span>
-        </div>
-        <div class="quiz-question">
-            <h3>${q.question}</h3>
-            <div class="quiz-options">
-                ${q.options.map((opt, i) => `
-                    <button class="quiz-option-btn ${_answers[_currentIndex] === i ? 'selected' : ''}"
-                            data-index="${i}">
-                        <span class="option-letter">${String.fromCharCode(65 + i)}</span>
-                        ${opt}
-                    </button>
-                `).join('')}
-            </div>
-        </div>
-        <div class="quiz-nav">
-            <button class="btn secondary-btn" id="quiz-prev-btn" ${_currentIndex === 0 ? 'disabled' : ''}>← Previous</button>
-            ${_currentIndex === total - 1
-                ? `<button class="btn primary-btn" id="quiz-submit-btn" ${_answers.includes(null) ? 'disabled' : ''}>Submit Quiz</button>`
-                : `<button class="btn primary-btn" id="quiz-next-btn" ${_answers[_currentIndex] === null ? 'disabled' : ''}>Next →</button>`
-            }
-        </div>
-    `;
+  if (_currentIndex >= _questions.length) {
+    renderResults();
+    return;
+  }
 
-    // Wire up option buttons
-    container.querySelectorAll('.quiz-option-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            _answers[_currentIndex] = parseInt(btn.dataset.index);
-            renderQuestion(); // Re-render with selection
-        });
+  const q = _questions[_currentIndex];
+  const progress = Math.round((_currentIndex / _questions.length) * 100);
+
+  container.innerHTML = `
+    <div class="quiz-progress">
+      <div class="quiz-progress-bar" style="width: ${progress}%"></div>
+    </div>
+    <div class="quiz-meta">
+      <span class="quiz-module-name">${QUIZ_DATA[_currentModule]?.moduleName}</span>
+      <span class="quiz-counter">Question ${_currentIndex + 1} of ${_questions.length}</span>
+    </div>
+    <div class="quiz-question">
+      <h3>${q.question}</h3>
+      <div class="quiz-options">
+        ${q.options.map((opt, i) => `
+          <button class="quiz-option-btn" data-index="${i}" data-q="${q.id}">
+            <span class="option-letter">${String.fromCharCode(65 + i)}</span>
+            ${opt}
+          </button>
+        `).join("")}
+      </div>
+      <div class="quiz-nav">
+        <span></span>
+        <button id="quiz-next-btn" class="btn primary-btn" disabled>Next →</button>
+      </div>
+    </div>
+  `;
+
+  let selectedIndex = null;
+
+  container.querySelectorAll(".quiz-option-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      container.querySelectorAll(".quiz-option-btn").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      selectedIndex = parseInt(btn.dataset.index, 10);
+      document.getElementById("quiz-next-btn").disabled = false;
     });
+  });
 
-    // Wire up nav
-    const prevBtn = document.getElementById('quiz-prev-btn');
-    const nextBtn = document.getElementById('quiz-next-btn');
-    const submitBtn = document.getElementById('quiz-submit-btn');
-
-    if (prevBtn) prevBtn.addEventListener('click', () => { _currentIndex--; renderQuestion(); });
-    if (nextBtn) nextBtn.addEventListener('click', () => { _currentIndex++; renderQuestion(); });
-    if (submitBtn) submitBtn.addEventListener('click', gradeQuiz);
+  document.getElementById("quiz-next-btn").addEventListener("click", () => {
+    if (selectedIndex === null) return;
+    _answers.push({ questionId: q.id, selected: selectedIndex, correct: q.correct });
+    _currentIndex++;
+    renderQuestion();
+  });
 }
 
-/** Grade the quiz, show results, and fire the completion callback. */
-function gradeQuiz() {
-    const questions = _currentQuiz.questions;
-    let correct = 0;
+function renderResults() {
+  const container = document.getElementById("quiz-content");
+  const moduleData = QUIZ_DATA[_currentModule];
+  const correct = _answers.filter(a => a.selected === a.correct).length;
+  const total = _questions.length;
+  const percent = Math.round((correct / total) * 100);
+  const passed = percent >= moduleData.passingScore;
 
-    questions.forEach((q, i) => {
-        if (_answers[i] === q.correctIndex) correct++;
-    });
+  // Record the attempt
+  recordQuizAttempt(_currentModule, percent);
 
-    const score = Math.round((correct / questions.length) * 100);
-    const passed = score >= 80;
-
-    // Record to state manager
-    recordQuizAttempt(_currentModuleId, score);
-
-    // Render results
-    const container = document.getElementById('quiz-content');
-    container.innerHTML = `
-        <div class="quiz-result ${passed ? 'quiz-passed' : 'quiz-failed'}">
-            <div class="quiz-result-score">${score}%</div>
-            <div class="quiz-result-label">${correct}/${questions.length} correct</div>
-            <div class="quiz-result-verdict">
-                ${passed
-                    ? '<span class="verdict-pass">✅ Passed! (80% required)</span>'
-                    : '<span class="verdict-fail">❌ Did not pass (80% required)</span>'
-                }
-            </div>
+  const reviewHtml = _questions.map((q, i) => {
+    const ans = _answers[i];
+    const isCorrect = ans?.selected === q.correct;
+    return `
+      <div class="quiz-review-item ${isCorrect ? "correct" : "incorrect"}">
+        <div class="review-header">
+          <span>${isCorrect ? "✅" : "❌"}</span>
+          <strong>${q.question}</strong>
         </div>
-
-        <div class="quiz-review">
-            <h3>Review</h3>
-            ${questions.map((q, i) => {
-                const isCorrect = _answers[i] === q.correctIndex;
-                return `
-                    <div class="quiz-review-item ${isCorrect ? 'correct' : 'incorrect'}">
-                        <div class="review-header">
-                            <span class="review-icon">${isCorrect ? '✅' : '❌'}</span>
-                            <strong>Q${i + 1}: ${q.question}</strong>
-                        </div>
-                        <div class="review-answer">
-                            Your answer: <strong>${q.options[_answers[i]] || 'No answer'}</strong>
-                            ${!isCorrect ? `<br>Correct: <strong>${q.options[q.correctIndex]}</strong>` : ''}
-                        </div>
-                        <div class="review-explanation">${q.explanation}</div>
-                    </div>
-                `;
-            }).join('')}
+        <div class="review-answer">
+          <strong>Your answer:</strong> ${q.options[ans?.selected ?? -1] || "Not answered"}
         </div>
-
-        <div class="quiz-actions">
-            ${passed
-                ? `<button class="btn primary-btn" id="quiz-continue-btn">Continue →</button>`
-                : `<button class="btn secondary-btn" id="quiz-retry-btn">Retry Quiz</button>`
-            }
-            <button class="btn secondary-btn" id="quiz-back-btn">Back to Dashboard</button>
-        </div>
+        ${!isCorrect ? `<div class="review-answer"><strong>Correct:</strong> ${q.options[q.correct]}</div>` : ""}
+        <div class="review-explanation">${q.explanation}</div>
+      </div>
     `;
+  }).join("");
 
-    // Wire buttons
-    const continueBtn = document.getElementById('quiz-continue-btn');
-    const retryBtn = document.getElementById('quiz-retry-btn');
-    const backBtn = document.getElementById('quiz-back-btn');
+  container.innerHTML = `
+    <div class="quiz-result">
+      <div class="quiz-result-score">${percent}%</div>
+      <div class="quiz-result-label">
+        ${passed
+          ? `✅ Passed! (Required: ${moduleData.passingScore}%)`
+          : `❌ Not yet passing (Required: ${moduleData.passingScore}%)`
+        }
+      </div>
+      <p style="color: var(--text-muted); margin-top: 0.75rem;">
+        ${correct} of ${total} correct
+      </p>
+    </div>
+    <div class="quiz-review">${reviewHtml}</div>
+    <div class="quiz-actions">
+      ${passed
+        ? `<button id="quiz-continue-btn" class="btn primary-btn">Continue →</button>`
+        : `<button id="quiz-retry-btn" class="btn secondary-btn">Retry Quiz</button>
+           <button id="quiz-back-btn" class="btn ghost-btn">Back to Modules</button>`
+      }
+    </div>
+  `;
 
-    if (continueBtn) continueBtn.addEventListener('click', () => _onComplete?.({ score, passed, action: 'continue' }));
-    if (retryBtn) retryBtn.addEventListener('click', () => _onComplete?.({ score, passed, action: 'retry' }));
-    if (backBtn) backBtn.addEventListener('click', () => _onComplete?.({ score, passed, action: 'dashboard' }));
+  document.getElementById("quiz-continue-btn")?.addEventListener("click", () => {
+    _callback?.({ action: "continue", score: percent });
+  });
+  document.getElementById("quiz-retry-btn")?.addEventListener("click", () => {
+    _callback?.({ action: "retry" });
+  });
+  document.getElementById("quiz-back-btn")?.addEventListener("click", () => {
+    _callback?.({ action: "back" });
+  });
 }

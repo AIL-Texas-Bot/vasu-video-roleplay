@@ -12,9 +12,12 @@ import { saveSession, getStats } from './sessionHistory.js';
 import { getState, setAgentName, getGates, getNextAction, markVideoWatched, recordQuizAttempt, resetAll } from './engine/stateManager.js';
 import { startQuiz } from './views/quizView.js';
 import { startDrill, endDrill, isDrillActive } from './engine/drillEngine.js';
-import { scoreDrill } from './engine/drillScoring.js';
 import { MODULE_MAP } from './data/personas.js';
 import { MODULE_VIDEOS } from './data/videoContent.js';
+import { recordScenarioScore } from './engine/stateManager.js';
+import { recordDrillAttempt } from './engine/stateManager.js';
+import { scoreDrillSession } from './engine/drillScoring.js';
+import { initTracker, markRevealed, getProgress, resetTracker } from './conversationTracker.js';
 
 // ---------------------------------------------------------------------------
 // Application State (session-level, not persisted)
@@ -494,65 +497,41 @@ function finishDrill() {
 }
 
 async function scoreDrillFromVoice(moduleId, durationSeconds) {
-    // For voice drills, initial scoring is time-based + auto-pass for practice.
-    // Full transcript-based scoring will be added once ElevenLabs transcript API is integrated.
-    await new Promise(r => setTimeout(r, 1500)); // Simulate evaluation time
+  await new Promise(r => setTimeout(r, 1200)); // Brief eval delay
 
-    const minDuration = 60; // At least 1 minute of practice
-    const timeFactor = Math.min(durationSeconds / 180, 1); // Max at 3 minutes
-    
-    // Generate practice scores based on duration
-    const scriptScore = Math.max(5.0 + (timeFactor * 4.5), 5.0);
-    const toneScore = Math.max(5.5 + (timeFactor * 4.0), 5.5);
-    const flowScore = Math.max(5.0 + (timeFactor * 4.5), 5.0);
-    const composite = parseFloat(((scriptScore * 0.4) + (toneScore * 0.3) + (flowScore * 0.3)).toFixed(1));
-    const passed = composite >= 7.0 && durationSeconds >= minDuration;
+  const result = scoreDrillSession(durationSeconds, moduleId);
 
-    // Render results
-    document.getElementById('drill-loading-state').classList.add('hidden');
-    document.getElementById('drill-results-content').classList.remove('hidden');
+  // Render results
+  document.getElementById('drill-loading-state').classList.add('hidden');
+  document.getElementById('drill-results-content').classList.remove('hidden');
 
-    document.getElementById('drill-composite-score').textContent = `${composite}/10`;
+  document.getElementById('drill-composite-score').textContent = `${result.composite}/10`;
 
-    const durationStr = `${Math.floor(durationSeconds / 60)}m ${durationSeconds % 60}s`;
+  if (result.passed) {
+    document.getElementById('drill-verdict').innerHTML = '<span class="verdict-pass">✅ Passed! (7.0+ required)</span>';
+    document.getElementById('drill-continue-btn').classList.remove('hidden');
+  } else if (result.composite < 3.5) {
+    document.getElementById('drill-verdict').innerHTML = `<span class="verdict-fail">❌ Session too short (${result.durationStr})</span>`;
+    document.getElementById('drill-continue-btn').classList.add('hidden');
+  } else {
+    document.getElementById('drill-verdict').innerHTML = '<span class="verdict-fail">❌ Not yet passing (7.0+ required)</span>';
+    document.getElementById('drill-continue-btn').classList.add('hidden');
+  }
 
-    if (passed) {
-        document.getElementById('drill-verdict').innerHTML = '<span class="verdict-pass">✅ Passed! (7.0+ required)</span>';
-        document.getElementById('drill-continue-btn').classList.remove('hidden');
-    } else if (durationSeconds < minDuration) {
-        document.getElementById('drill-verdict').innerHTML = `<span class="verdict-fail">❌ Too short (${durationStr}). Practice for at least 1 minute.</span>`;
-        document.getElementById('drill-continue-btn').classList.add('hidden');
-    } else {
-        document.getElementById('drill-verdict').innerHTML = '<span class="verdict-fail">❌ Not yet passing (7.0+ required)</span>';
-        document.getElementById('drill-continue-btn').classList.add('hidden');
-    }
+  // Animate score bars
+  setTimeout(() => {
+    document.getElementById('script-bar').style.width = `${result.scriptScore * 10}%`;
+    document.getElementById('script-value').textContent = result.scriptScore.toFixed(1);
+    document.getElementById('tone-bar').style.width = `${result.toneScore * 10}%`;
+    document.getElementById('tone-value').textContent = result.toneScore.toFixed(1);
+    document.getElementById('flow-bar').style.width = `${result.flowScore * 10}%`;
+    document.getElementById('flow-value').textContent = result.flowScore.toFixed(1);
+  }, 100);
 
-    // Animate score bars
-    setTimeout(() => {
-        document.getElementById('script-bar').style.width = `${scriptScore * 10}%`;
-        document.getElementById('script-value').textContent = scriptScore.toFixed(1);
-        document.getElementById('tone-bar').style.width = `${toneScore * 10}%`;
-        document.getElementById('tone-value').textContent = toneScore.toFixed(1);
-        document.getElementById('flow-bar').style.width = `${flowScore * 10}%`;
-        document.getElementById('flow-value').textContent = flowScore.toFixed(1);
-    }, 100);
+  document.getElementById('drill-coaching').innerHTML = result.coaching;
 
-    document.getElementById('drill-coaching').innerHTML = `
-        <h4>🎙️ Voice Drill Complete — ${durationStr}</h4>
-        <p><strong>Session Summary:</strong> You practiced Module ${moduleId} with Mike & Daisy Vasu via live voice roleplay.</p>
-        <p><strong>Note:</strong> Full AI transcript analysis scoring will be available soon. Current scoring is based on practice duration and completion.</p>
-        <p><strong>Tips for next time:</strong></p>
-        <ul>
-            <li>Practice the full section without pausing — aim for natural flow</li>
-            <li>Use Mike and Daisy's names throughout the presentation</li>
-            <li>Watch for Mike's energy cues — if he pulls back, adjust your tone</li>
-            <li>Deliver key statistics (abduction stats, $1,000 will value) with appropriate gravity</li>
-        </ul>
-    `;
-
-    // Record to state manager
-    const { recordDrillAttempt } = await import('./engine/stateManager.js');
-    recordDrillAttempt(moduleId, composite);
+  // Record to state manager
+  recordDrillAttempt(moduleId, result.composite);
 }
 
 // ---------------------------------------------------------------------------
@@ -586,6 +565,9 @@ function updateScenarioDashboard() {
 function startViewRoleplay() {
     const scenario = getNextScenario(SESSION.activeLevel);
     SESSION.activeScenario = scenario;
+
+    // Initialize conversation tracker for this scenario
+    initTracker(scenario);
 
     console.log(`[app] Roleplay | scenario: ${scenario.id} | agent: ${scenario.agentId} | voice: ${scenario.voice}`);
 
@@ -656,6 +638,8 @@ async function startViewEvaluation() {
     }
 
     saveSession({ scenario: SESSION.activeScenario, level: SESSION.activeLevel, selfScore: selfData, aiResult: aiData });
+    recordScenarioScore(SESSION.activeLevel, aiData.total);
+    updateScenarioDashboard(); // Refresh level unlock state
 
     document.getElementById('ai-loading-state').classList.add('hidden');
     document.getElementById('ai-results-container').classList.remove('hidden');
