@@ -272,7 +272,7 @@ exports.handler = async function (event, context) {
     // -----------------------------------------------------------------------
     // TIER 1: Gemini (video understanding)
     // -----------------------------------------------------------------------
-    const geminiKey = process.env.VASU_GEMINI_KEY;
+    const geminiKey = process.env.GEMINI_API_KEY;
     if (geminiKey) {
       try {
         console.log("[evaluate] Attempting Gemini 2.5 Flash evaluation...");
@@ -283,7 +283,7 @@ exports.handler = async function (event, context) {
         // Fall through to Claude
       }
     } else {
-      console.warn("[evaluate] VASU_GEMINI_KEY not set — skipping Gemini");
+      console.warn("[evaluate] GEMINI_API_KEY not set — skipping Gemini");
     }
 
     // -----------------------------------------------------------------------
